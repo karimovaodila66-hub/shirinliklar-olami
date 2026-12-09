@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWEET LUXE — Hashamatli Shirinliklar va Konditer Uyi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDF8F5',
+              100: '#F7EFEA',
+              200: '#EFE0D6',
+            },
+            choco: {
+              700: '#5C3A2C',
+              800: '#4A2C20',
+              900: '#2C1810',
+              950: '#1C0E09',
+            },
+            blush: {
+              100: '#FBECEF',
+              200: '#F4D6DA',
+              300: '#E8B4BC',
+            },
+            gold: {
+              400: '#E2C07D',
+              500: '#C89B54',
+              600: '#B0823B',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'luxury': '0 18px 45px -12px rgba(44, 24, 16, 0.08)',
+            'gold': '0 10px 30px -8px rgba(200, 155, 84, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDF8F5;
+      color: #2C1810;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7EFEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C89B54;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2C1810;
+    }
+
+    /* Hide scrollbar for category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Luxury Card Hover */
+    .product-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 45px -12px rgba(44, 24, 16, 0.14);
+    }
+    .product-card .product-img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.07);
+    }
+
+    /* Carousel transitions */
+    .carousel-slide {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+    }
+    .carousel-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Glassmorphism Header */
+    .glass-nav {
+      background: rgba(253, 248, 245, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Celebration pulse */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-white">
+
+  <!-- TOP LUXURY ANNOUNCEMENT BAR -->
+  <div class="bg-choco-900 text-cream-50 text-xs sm:text-sm py-2 px-4 text-center border-b border-gold-500/30">
+    <p class="tracking-wide">
+      <span class="text-gold-400 font-semibold">✦ SWEET LUXE PREMIUM:</span> 
+      500 000 so‘mdan yuqori buyurtmalar uchun O‘zbekiston bo‘ylab <span class="underline decoration-gold-400 font-medium">BEPUL YETKAZIB BERISH</span>!
+    </p>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header id="mainHeader" class="sticky top-0 z-40 glass-nav border-b border-choco-900/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        
+        <!-- Mobile Menu Button & Logo -->
+        <div class="flex items-center gap-3">
+          <button id="mobileMenuBtn" type="button" aria-label="Menyuni ochish" class="xl:hidden p-2.5 rounded-xl text-choco-900 hover:bg-blush-100 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h12" />
+            </svg>
+          </button>
+
+          <a href="#home" onclick="resetFiltersAndScroll('home')" class="flex items-center gap-2.5 group">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-choco-900 to-choco-800 border border-gold-500 flex items-center justify-center shadow-gold group-hover:scale-105 transition">
+              <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-choco-900 block leading-none">SWEET LUXE</span>
+              <span class="text-[10px] uppercase tracking-[0.25em] text-gold-600 font-semibold block mt-0.5">Haute Pâtisserie</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-choco-800">
+          <a href="#home" onclick="resetFiltersAndScroll('home')" class="hover:text-gold-600 transition py-2">Bosh sahifa</a>
+          <a href="#catalog" onclick="quickFilterGroup('all')" class="hover:text-gold-600 transition py-2">Barcha shirinliklar</a>
+          <a href="#catalog" onclick="quickFilterGroup('tortlar')" class="hover:text-gold-600 transition py-2">Tortlar</a>
+          <a href="#catalog" onclick="quickFilterGroup('pirojniylar')" class="hover:text-gold-600 transition py-2">Pirojniylar</a>
+          <a href="#catalog" onclick="quickFilterCategory('Donut')" class="hover:text-gold-600 transition py-2">Donutlar</a>
+          <a href="#catalog" onclick="quickFilterCategory('Shokoladlar')" class="hover:text-gold-600 transition py-2">Shokoladlar</a>
+          <a href="#offers" class="hover:text-gold-600 transition py-2 text-gold-600 font-semibold">Maxsus takliflar</a>
+          <a href="#about" class="hover:text-gold-600 transition py-2">Biz haqimizda</a>
+          <a href="#contact" class="hover:text-gold-600 transition py-2">Aloqa</a>
+        </nav>
+
+        <!-- Action Icons (Search, Wishlist, Cart, Account) -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Search Toggle Button -->
+          <button id="navSearchToggle" type="button" title="Qidiruv" class="p-2.5 rounded-full text-choco-900 hover:bg-blush-100 transition relative">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </button>
+
+          <!-- Wishlist Button -->
+          <button id="openWishlistBtn" type="button" title="Sevimlilar" class="p-2.5 rounded-full text-choco-900 hover:bg-blush-100 transition relative">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span id="wishlistBadge" class="absolute -top-0.5 -right-0.5 min-w-[19px] h-[19px] px-1 rounded-full bg-blush-300 text-choco-900 text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button id="openCartBtn" type="button" title="Savat" class="p-2.5 rounded-full bg-choco-900 text-cream-50 hover:bg-gold-600 transition relative shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="cartBadge" class="absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-gold-500 text-choco-950 text-[11px] font-bold flex items-center justify-center border-2 border-cream-50">0</span>
+          </button>
+
+          <!-- Auth / Account Button -->
+          <button id="openAuthBtn" type="button" class="flex items-center gap-2 pl-2.5 pr-3.5 py-2 rounded-full border border-gold-500/50 bg-white/80 hover:bg-gold-500 hover:text-white text-choco-900 text-xs sm:text-sm font-medium transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span id="navUserLabel" class="hidden sm:inline">Kirish</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Quick Search Bar -->
+      <div id="navSearchBar" class="hidden pb-4 transition-all">
+        <div class="relative max-w-2xl mx-auto">
+          <input id="navSearchInput" type="text" placeholder="Shirinlik nomini yozing (masalan: Truffle, Macaron, Qulupnayli tort)..." class="w-full pl-11 pr-24 py-3 rounded-2xl bg-white border border-gold-500/40 focus:border-gold-500 focus:outline-none text-sm shadow-sm" />
+          <svg class="w-5 h-5 text-gold-600 absolute left-4 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <button onclick="executeNavSearch()" class="absolute right-2 top-1.5 px-4 py-1.5 rounded-xl bg-choco-900 text-white text-xs font-semibold hover:bg-gold-600 transition">Izlash</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="mobileDrawerBackdrop" class="absolute inset-0 bg-choco-950/60 backdrop-blur-sm"></div>
+    <div class="relative w-80 max-w-[85vw] h-full bg-cream-50 shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-choco-900/10">
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-xl font-bold text-choco-900">SWEET LUXE</span>
+          </div>
+          <button id="closeMobileDrawer" class="p-2 rounded-xl hover:bg-blush-100 text-choco-900">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 flex flex-col gap-2 text-base font-medium text-choco-900">
+          <a href="#home" onclick="closeMobileMenu(); resetFiltersAndScroll('home')" class="px-4 py-3 rounded-xl hover:bg-blush-100 transition">Bosh sahifa</a>
+          <a href="#catalog" onclick="closeMobileMenu(); quickFilterGroup('all')" class="px-4 py-3 rounded-xl hover:bg-blush-100 transition">Barcha shirinliklar (64)</a>
+          <a href="#catalog" onclick="closeMobileMenu(); quickFilterGroup('tortlar')" class="px-4 py-3 rounded-xl hover:bg-blush-100 transition">Tortlar</a>
+          <a href="#catalog" onclick="closeMobileMenu(); quickFilterGroup('pirojniylar')" class="px-4 py-3 rounded-xl hover:bg-blush-100 transition">Pirojniylar</a>
+          <a href="#catalog" onclick="closeMobileMenu(); quickFilterCategory('Donut')" class="px-4 py-3 rounded-xl hover:bg-blush-100 transition">Donutlar</a>
+          <a href="#catalog" onclick="closeMobileMenu(); quickFilterCategory('Shokoladlar')" class="px-4 py-3 rounded-xl hover:bg-blush-100 transition">Shokoladlar</a>
+          <a href="#offers" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl bg-blush-100/70 text-gold-600 font-semibold transition">Maxsus takliflar</a>
+          <a href="#about" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl hover:bg-blush-100 transition">Biz haqimizda</a>
+          <a href="#delivery" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl hover:bg-blush-100 transition">Yetkazib berish</a>
+          <a href="#contact" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl hover:bg-blush-100 transition">Aloqa</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-choco-900/10 space-y-3">
+        <button onclick="closeMobileMenu(); openAuthModal('register')" class="w-full py-3 rounded-xl bg-choco-900 text-white font-semibold text-sm hover:bg-gold-600 transition">
+          Ro‘yxatdan o‘tish / Kirish
+        </button>
+        <p class="text-xs text-center text-choco-700">Toshkent sh., Amir Temur shoh ko‘chasi, 108</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO CAROUSEL SECTION -->
+  <section id="home" class="relative overflow-hidden bg-choco-950">
+    <div id="heroCarousel" class="relative h-[540px] sm:h-[600px] lg:h-[660px] w-full">
+      <!-- Slides injected dynamically by JS -->
+    </div>
+
+    <!-- Carousel Prev/Next Controls -->
+    <button id="prevSlideBtn" aria-label="Oldingi slayd" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-gold-500 text-white backdrop-blur-md border border-white/25 flex items-center justify-center transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <button id="nextSlideBtn" aria-label="Keyingi slayd" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-gold-500 text-white backdrop-blur-md border border-white/25 flex items-center justify-center transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Carousel Dot Indicators -->
+    <div id="carouselDots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5"></div>
+  </section>
+
+  <!-- LUXURY ADVANTAGES BAR -->
+  <section class="py-10 bg-white border-b border-choco-900/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream-50 border border-gold-500/15">
+          <div class="w-12 h-12 rounded-xl bg-blush-100 text-choco-900 flex items-center justify-center shrink-0 text-xl">🍫</div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-choco-900">100% Belgiya Shokoladi</h3>
+            <p class="text-xs text-choco-700 mt-1 leading-relaxed">Faqat tabiiy Callebaut shokoladi va organik fermadan olingan qaymoqlar.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream-50 border border-gold-500/15">
+          <div class="w-12 h-12 rounded-xl bg-blush-100 text-choco-900 flex items-center justify-center shrink-0 text-xl">✨</div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-choco-900">Har Kuni Yangi Pishiriq</h3>
+            <p class="text-xs text-choco-700 mt-1 leading-relaxed">Har bir shirinlik buyurtma kuni tongda mohir shef-konditerlarimiz tomonidan tayyorlanadi.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream-50 border border-gold-500/15">
+          <div class="w-12 h-12 rounded-xl bg-blush-100 text-choco-900 flex items-center justify-center shrink-0 text-xl">❄️</div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-choco-900">Sovutkichli Yetkazish</h3>
+            <p class="text-xs text-choco-700 mt-1 leading-relaxed">Maxsus termo-qutilar va sovutkichli kuryerlar orqali mukammal ko‘rinishda yetkaziladi.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream-50 border border-gold-500/15">
+          <div class="w-12 h-12 rounded-xl bg-blush-100 text-choco-900 flex items-center justify-center shrink-0 text-xl">🎁</div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-choco-900">Qirollik Qadoqlash</h3>
+            <p class="text-xs text-choco-700 mt-1 leading-relaxed">Oltin zarhal naqshli hashamatli qutilar va shaxsiy tabrik otkritkasi bepul.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL OFFERS SECTION -->
+  <section id="offers" class="py-16 bg-gradient-to-b from-cream-50 to-cream-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-bold">Eksklyuziv Aksiya</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-choco-900 mt-1">Maxsus Takliflar va Chegirmalar</h2>
+        </div>
+        <p class="text-sm text-choco-700 max-w-md">Eng sara bayramona to‘plamlar va mavsumiy desertlar uchun cheklangan muddatli hashamatli takliflar.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Offer 1 -->
+        <div class="relative overflow-hidden rounded-3xl bg-choco-900 text-white p-7 flex flex-col justify-between min-h-[250px] shadow-luxury group">
+          <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-gold-500/20 blur-2xl group-hover:scale-125 transition duration-500"></div>
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-gold-500 text-choco-950 text-xs font-bold mb-3">-20% CHEGIRMA</span>
+            <h3 class="font-serif text-2xl font-bold">Royal Shokolad To‘plamlari</h3>
+            <p class="text-cream-200 text-sm mt-2">Barcha qo‘l mehnati bilan tayyorlangan Belgiya truffellari va sovg‘a qutilariga maxsus narx.</p>
+          </div>
+          <div class="mt-6">
+            <button onclick="quickFilterCategory('Maxsus sovg‘a to‘plamlari')" class="px-5 py-2.5 rounded-xl bg-white text-choco-900 text-xs font-bold hover:bg-gold-400 transition">
+              To‘plamlarni ko‘rish →
+            </button>
+          </div>
+        </div>
+
+        <!-- Offer 2 -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blush-200 to-blush-100 text-choco-900 p-7 flex flex-col justify-between min-h-[250px] border border-blush-300/60 shadow-luxury group">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-choco-900 text-white text-xs font-bold mb-3">MAVSUM XITI</span>
+            <h3 class="font-serif text-2xl font-bold">Qulupnayli Bahor Kolleksiyasi</h3>
+            <p class="text-choco-800 text-sm mt-2">Yangi terilgan shirin qulupnay va maskarpone kremi uyg‘unligidagi nafis tortlar.</p>
+          </div>
+          <div class="mt-6">
+            <button onclick="quickFilterCategory('Qulupnayli tortlar')" class="px-5 py-2.5 rounded-xl bg-choco-900 text-white text-xs font-bold hover:bg-gold-600 transition">
+              Tanlash →
+            </button>
+          </div>
+        </div>
+
+        <!-- Offer 3 -->
+        <div class="relative overflow-hidden rounded-3xl bg-white text-choco-900 p-7 flex flex-col justify-between min-h-[250px] border border-gold-500/30 shadow-luxury group">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-600 text-xs font-bold mb-3">VIP XIZMAT</span>
+            <h3 class="font-serif text-2xl font-bold">Bepul Ekspress Yetkazish</h3>
+            <p class="text-choco-700 text-sm mt-2">500 000 so‘mdan yuqori har qanday buyurtma uchun shahar bo‘ylab bepul kuryerlik xizmati.</p>
+          </div>
+          <div class="mt-6">
+            <button onclick="quickFilterCategory('Premium tortlar')" class="px-5 py-2.5 rounded-xl border border-choco-900 text-choco-900 text-xs font-bold hover:bg-choco-900 hover:text-white transition">
+              Premium tortlar →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CATALOG SECTION (64 PRODUCTS) -->
+  <section id="catalog" class="py-16 sm:py-20 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.28em] text-gold-600 font-bold">SWEET LUXE Kolleksiyasi</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-choco-900 mt-2">Hashamatli Shirinliklar Katalogi</h2>
+        <p class="text-sm sm:text-base text-choco-700 mt-3">14 ta noyob yo‘nalish bo‘yicha 64 xil mualliflik shirinliklari — har bir luqmada san’at va mukammallik.</p>
+      </div>
+
+      <!-- Search, Quick Filter & Sort Controls -->
+      <div class="bg-white p-4 sm:p-6 rounded-3xl shadow-luxury border border-choco-900/5 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <!-- Search Input -->
+          <div class="md:col-span-5 relative">
+            <input id="catalogSearchInput" type="text" placeholder="Mahsulot nomi yoki tarkibi bo‘yicha qidirish..." class="w-full pl-11 pr-10 py-3 rounded-2xl bg-cream-50 border border-choco-900/10 focus:border-gold-500 focus:bg-white focus:outline-none text-sm transition" />
+            <svg class="w-5 h-5 text-gold-600 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <button id="clearSearchBtn" onclick="clearCatalogSearch()" class="hidden absolute right-3 top-3 text-xs text-choco-700 hover:text-choco-900 px-1.5 py-0.5 rounded bg-cream-200">✕</button>
+          </div>
+
+          <!-- Quick Status Pills -->
+          <div class="md:col-span-4 flex flex-wrap items-center gap-2">
+            <button onclick="toggleSpecialFilter('all')" id="pill-all" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-choco-900 text-white transition">Barchasi</button>
+            <button onclick="toggleSpecialFilter('bestseller')" id="pill-bestseller" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-choco-900 hover:bg-blush-100 transition">🔥 Ko‘p sotilganlar</button>
+            <button onclick="toggleSpecialFilter('new')" id="pill-new" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-choco-900 hover:bg-blush-100 transition">✨ Yangi</button>
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="md:col-span-3">
+            <select id="sortSelect" aria-label="Saralash" class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-choco-900/10 focus:border-gold-500 focus:outline-none text-sm font-medium text-choco-900 cursor-pointer">
+              <option value="default">Saralash: Standart</option>
+              <option value="price-asc">Narx: Arzondan qimmatga</option>
+              <option value="price-desc">Narx: Qimmatdan arzonga</option>
+              <option value="bestseller">Eng ko‘p sotilgan mahsulotlar</option>
+              <option value="new">Yangi mahsulotlar</option>
+              <option value="rating">Yuqori reyting (5.0 ★)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 14 Categories Horizontal Scrollable Bar -->
+        <div class="mt-5 pt-4 border-t border-choco-900/5">
+          <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Category buttons injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filter Info & Counter -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <p class="text-sm text-choco-800">
+          Tanlangan bo‘lim: <span id="activeCategoryTitle" class="font-bold text-choco-900">Barcha shirinliklar</span> 
+          (<span id="productCountLabel" class="font-semibold text-gold-600">64</span> ta mahsulot)
+        </p>
+        <button id="resetAllFiltersBtn" onclick="resetAllFilters()" class="hidden text-xs font-semibold text-gold-600 hover:text-choco-900 underline">
+          Filtrlarni tozalash
+        </button>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+        <!-- 64 Product Cards rendered here -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyProductsState" class="hidden text-center py-16 bg-white rounded-3xl border border-choco-900/5">
+        <div class="text-5xl mb-3">🍰</div>
+        <h3 class="font-serif text-2xl font-bold text-choco-900">Hech qanday shirinlik topilmadi</h3>
+        <p class="text-sm text-choco-700 mt-1">Qidiruv so‘zini o‘zgartirib ko‘ring yoki barcha kategoriyalarni tanlang.</p>
+        <button onclick="resetAllFilters()" class="mt-5 px-6 py-3 rounded-xl bg-choco-900 text-white text-sm font-semibold hover:bg-gold-600 transition">
+          Barcha shirinliklarni ko‘rsatish
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS HIGHLIGHT SECTION -->
+  <section class="py-16 bg-white border-y border-choco-900/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-bold">Mijozlar Tanlovi</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-choco-900 mt-1">Eng Ko‘p Sotilgan Shirinliklar</h2>
+        </div>
+        <button onclick="toggleSpecialFilter('bestseller'); document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" class="text-sm font-semibold text-gold-600 hover:text-choco-900 transition">
+          Barcha xitlarni ko‘rish →
+        </button>
+      </div>
+      <div id="bestsellersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Top 4 bestsellers injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US & STORY SECTION -->
+  <section id="about" class="py-16 sm:py-24 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 relative">
+          <div class="rounded-3xl overflow-hidden shadow-luxury border-4 border-white aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=80" alt="SWEET LUXE Konditer Uyi" onerror="handleImgError(this, 'SWEET LUXE')" class="w-full h-full object-cover" />
+          </div>
+          <div class="hidden sm:block absolute -bottom-6 -right-6 bg-choco-900 text-white p-6 rounded-3xl shadow-gold border border-gold-500/40 max-w-[230px]">
+            <p class="font-serif text-3xl font-bold text-gold-400">12+ Yil</p>
+            <p class="text-xs text-cream-200 mt-1">Fransuz va Belgiya konditerlik san’ati tajribasi</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-bold">Biz Haqimizda</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-choco-900 leading-tight">
+            Har Bir Shirinlik — Unutilmas Hashamat Va Nafis San’at Asari
+          </h2>
+          <p class="text-choco-800 text-sm sm:text-base leading-relaxed">
+            <strong>SWEET LUXE</strong> — bu O‘zbekistondagi birinchi yuqori darajadagi (Haute Pâtisserie) mualliflik konditer uyi. Biz Parijning mashhur qandolat maktablari an’analarini milliy mehmondo‘stlik va eng sara tabiiy masalliqlar bilan uyg‘unlashtiramiz.
+          </p>
+          <p class="text-choco-700 text-sm leading-relaxed">
+            Bizning laboratoriyamizda sun’iy bo‘yoqlar, margarin yoki konservantlar mutlaqo ishlatilmaydi. Har bir tort, ekler va truffel shokoladi sizning eng muhim kunlaringizga qirollik shukuhini bag‘ishlash uchun mehr bilan yaratiladi.
+          </p>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-choco-900/10">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-choco-900">64+</p>
+              <p class="text-xs text-choco-700 mt-0.5">Mualliflik retseptlari</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-600">25 000+</p>
+              <p class="text-xs text-choco-700 mt-0.5">Mamnun mijozlar</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-choco-900">4.9 ★</p>
+              <p class="text-xs text-choco-700 mt-0.5">O‘rtacha baho</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER TESTIMONIALS -->
+  <section class="py-16 bg-choco-900 text-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-bold">Mijozlar Fikrlari</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Bizga Ishongan Mijozlarimiz Nima Deydi?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-7 rounded-3xl bg-choco-800/70 border border-gold-500/20">
+          <div class="text-gold-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-cream-100 leading-relaxed italic">
+            "To‘yimiz va tug‘ilgan kunimiz uchun 'Oltin Qirollik Truffel' tortini buyurtma qildik. Ta’mi ham, dizayni ham xuddi Parij butiklaridek! Yetkazib berish juda aniq va ehtiyotkor."
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold-500 text-choco-950 font-bold flex items-center justify-center">M</div>
+            <div>
+              <p class="font-semibold text-sm">Madina Karimova</p>
+              <p class="text-xs text-gold-400">Toshkent shahri</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-choco-800/70 border border-gold-500/20">
+          <div class="text-gold-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-cream-100 leading-relaxed italic">
+            "Parij Macaron to‘plami va Pistali Cheesecake shunchaki mo‘jiza! Qadoqlanishi shu qadar hashamatliki, sovg‘a qilish uchun bundan yaxshi joy topish qiyin."
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-blush-300 text-choco-950 font-bold flex items-center justify-center">S</div>
+            <div>
+              <p class="font-semibold text-sm">Sardor Rahimov</p>
+              <p class="text-xs text-gold-400">Samarqand viloyati</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-choco-800/70 border border-gold-500/20">
+          <div class="text-gold-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-cream-100 leading-relaxed italic">
+            "Qulupnayli Velvet torti oilamizning eng sevimli shirinligiga aylandi. Qaymog‘i yengil, shokoladi esa haqiqiy Belgiya sifati. SWEET LUXE jamoasiga katta rahmat!"
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold-400 text-choco-950 font-bold flex items-center justify-center">N</div>
+            <div>
+              <p class="font-semibold text-sm">Nilufar Tursunova</p>
+              <p class="text-xs text-gold-400">Farg‘ona viloyati</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY INFO & FAQ SECTION -->
+  <section id="delivery" class="py-16 sm:py-20 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Delivery Info Card -->
+        <div class="lg:col-span-5 bg-white p-8 rounded-3xl shadow-luxury border border-gold-500/20 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-bold">Logistika va Xizmat</span>
+            <h2 class="font-serif text-3xl font-bold text-choco-900 mt-2">Yetkazib Berish Ma’lumotlari</h2>
+            <p class="text-sm text-choco-700 mt-3 leading-relaxed">
+              Biz O‘zbekistonning barcha 12 ta viloyati, Qoraqalpog‘iston Respublikasi va Toshkent shahri bo‘ylab xavfsiz yetkazib berishni ta’minlaymiz.
+            </p>
+
+            <ul class="mt-6 space-y-4 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center font-bold shrink-0">✓</span>
+                <span><strong>Toshkent shahri bo‘ylab:</strong> 60–90 daqiqa ichida maxsus sovutkichli kuryer orqali.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center font-bold shrink-0">✓</span>
+                <span><strong>Viloyatlar markazlariga:</strong> 24 soat ichida termo-himoyalangan maxsus qadoqda.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center font-bold shrink-0">✓</span>
+                <span><strong>Yetkazib berish narxi:</strong> 25 000 so‘m (500 000 so‘mdan yuqori xaridlarga <strong>BEPUL</strong>).</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 p-4 rounded-2xl bg-blush-100/70 border border-blush-300/50 text-xs text-choco-900">
+            <strong>Ish vaqti:</strong> Har kuni dam olish kunlarisiz 08:00 dan 23:00 gacha buyurtmalar qabul qilinadi.
+          </div>
+        </div>
+
+        <!-- Interactive FAQ Accordion -->
+        <div class="lg:col-span-7">
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-bold">Ko‘p So‘raladigan Savollar</span>
+          <h2 class="font-serif text-3xl font-bold text-choco-900 mt-2 mb-6">FAQ — Savol va Javoblar</h2>
+
+          <div id="faqList" class="space-y-3">
+            <!-- FAQ items injected via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-16 bg-white border-t border-choco-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-bold">Aloqa Markazi</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-choco-900 mt-2">Biz Bilan Bog‘laning</h2>
+            <p class="text-sm text-choco-700 mt-2">Maxsus tadbirlar, to‘y tortlari yoki korporativ sovg‘alar bo‘yicha shaxsiy maslahat oling.</p>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="p-4 rounded-2xl bg-cream-50 border border-choco-900/5">
+              <p class="text-xs text-gold-600 font-bold uppercase">Flagman Butik Manzili</p>
+              <p class="font-semibold text-choco-900 mt-1">Toshkent shahri, Yunusobod tumani, Amir Temur shoh ko‘chasi, 108-uy</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream-50 border border-choco-900/5">
+              <p class="text-xs text-gold-600 font-bold uppercase">Telefon va Telegram</p>
+              <p class="font-semibold text-choco-900 mt-1">+998 (71) 200-88-99 • +998 (90) 999-77-55</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream-50 border border-choco-900/5">
+              <p class="text-xs text-gold-600 font-bold uppercase">Elektron Pochta</p>
+              <p class="font-semibold text-choco-900 mt-1">concierge@sweetluxe.uz</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-cream-50 p-7 sm:p-9 rounded-3xl border border-gold-500/25 shadow-luxury">
+          <h3 class="font-serif text-2xl font-bold text-choco-900 mb-4">Xabar Yuborish</h3>
+          <form id="contactForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-choco-800 mb-1">Ismingiz *</label>
+                <input type="text" required placeholder="Ismingizni kiriting" class="w-full px-4 py-3 rounded-xl bg-white border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-choco-800 mb-1">Telefon raqamingiz *</label>
+                <input type="tel" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl bg-white border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-choco-800 mb-1">Murojaat mazmuni *</label>
+              <textarea rows="4" required placeholder="Qaysi shirinlik yoki maxsus buyurtma sizni qiziqtirmoqda?" class="w-full px-4 py-3 rounded-xl bg-white border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm"></textarea>
+            </div>
+            <button type="submit" class="px-7 py-3.5 rounded-xl bg-choco-900 text-white text-sm font-semibold hover:bg-gold-600 transition shadow-md">
+              Xabarni yuborish
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-choco-950 text-cream-100 pt-16 pb-8 border-t border-gold-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-full bg-gold-500 text-choco-950 flex items-center justify-center font-bold">♛</div>
+            <span class="font-serif text-2xl font-bold tracking-wider text-white">SWEET LUXE</span>
+          </div>
+          <p class="text-xs text-cream-200/80 leading-relaxed">
+            O‘zbekistondagi premium mualliflik shirinliklari va hashamatli konditer uyi. Har bir bayramingizni unutilmas ta’m bilan bezang.
+          </p>
+          <div class="flex items-center gap-3 mt-5">
+            <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold-500 hover:text-choco-950 flex items-center justify-center text-xs font-bold transition">IG</a>
+            <a href="#contact" aria-label="Telegram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold-500 hover:text-choco-950 flex items-center justify-center text-xs font-bold transition">TG</a>
+            <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold-500 hover:text-choco-950 flex items-center justify-center text-xs font-bold transition">FB</a>
+            <a href="#contact" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold-500 hover:text-choco-950 flex items-center justify-center text-xs font-bold transition">YT</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-lg font-bold text-white mb-4">Kategoriyalar</h4>
+          <ul class="space-y-2.5 text-xs text-cream-200/80">
+            <li><a href="#catalog" onclick="quickFilterCategory('Premium tortlar')" class="hover:text-gold-400 transition">Premium tortlar</a></li>
+            <li><a href="#catalog" onclick="quickFilterCategory('Shokoladli tortlar')" class="hover:text-gold-400 transition">Shokoladli tortlar</a></li>
+            <li><a href="#catalog" onclick="quickFilterCategory('Cheesecake')" class="hover:text-gold-400 transition">Cheesecake & Tiramisu</a></li>
+            <li><a href="#catalog" onclick="quickFilterCategory('Macaron')" class="hover:text-gold-400 transition">Parij Macaron & Eclair</a></li>
+            <li><a href="#catalog" onclick="quickFilterCategory('Maxsus sovg‘a to‘plamlari')" class="hover:text-gold-400 transition">Maxsus sovg‘a to‘plamlari</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-lg font-bold text-white mb-4">Foydali Havolalar</h4>
+          <ul class="space-y-2.5 text-xs text-cream-200/80">
+            <li><a href="#about" class="hover:text-gold-400 transition">Biz haqimizda</a></li>
+            <li><a href="#offers" class="hover:text-gold-400 transition">Maxsus takliflar</a></li>
+            <li><a href="#delivery" class="hover:text-gold-400 transition">Yetkazib berish shartlari</a></li>
+            <li><button onclick="openWishlistDrawer()" class="hover:text-gold-400 transition">Sevimli mahsulotlar</button></li>
+            <li><button onclick="openAuthModal('register')" class="hover:text-gold-400 transition">Shaxsiy kabinet</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-lg font-bold text-white mb-4">Yangiliklarga Obuna</h4>
+          <p class="text-xs text-cream-200/80 mb-3">Yangi kolleksiyalar va 15% chegirma promokodini birinchi bo‘lib oling.</p>
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+            <input type="email" required placeholder="Email manzilingiz" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-cream-200/50 focus:outline-none focus:border-gold-400" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-gold-500 text-choco-950 font-bold text-xs hover:bg-gold-400 transition shrink-0">OK</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-200/60 gap-3">
+        <p>© 2026 SWEET LUXE Confectionery House. Barcha huquqlar himoyalangan.</p>
+        <p>To‘lov turlari: Uzcard • Humo • Visa • Mastercard • Naqd pul</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODALS & DRAWERS -->
+  <!-- ========================================================= -->
+
+  <!-- 1. SHOPPING CART DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-choco-950/60 backdrop-blur-sm"></div>
+    <div class="relative ml-auto w-full max-w-md h-full bg-cream-50 shadow-2xl flex flex-col justify-between">
+      
+      <!-- Cart Header -->
+      <div class="p-6 bg-white border-b border-choco-900/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="font-serif text-2xl font-bold text-choco-900">Sizning Savatingiz</span>
+          <span id="cartDrawerCount" class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-600 text-xs font-bold">0</span>
+        </div>
+        <button id="closeCartBtn" class="p-2 rounded-xl hover:bg-blush-100 text-choco-900 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Injected dynamically -->
+      </div>
+
+      <!-- Cart Footer / Summary -->
+      <div id="cartFooter" class="p-6 bg-white border-t border-choco-900/10 space-y-3">
+        <div class="flex justify-between text-sm text-choco-700">
+          <span>Mahsulotlar qiymati:</span>
+          <span id="cartSubtotal" class="font-semibold text-choco-900">0 so‘m</span>
+        </div>
+        <div class="flex justify-between text-sm text-choco-700">
+          <span>Yetkazib berish:</span>
+          <span id="cartDeliveryFee" class="font-semibold text-choco-900">25 000 so‘m</span>
+        </div>
+        <div class="pt-2 border-t border-choco-900/10 flex justify-between items-center">
+          <span class="font-bold text-base text-choco-900">Jami to‘lov:</span>
+          <span id="cartTotal" class="font-serif text-2xl font-bold text-gold-600">0 so‘m</span>
+        </div>
+        <button id="proceedToCheckoutBtn" onclick="openCheckoutModal()" class="w-full py-3.5 rounded-2xl bg-choco-900 text-white font-semibold text-sm hover:bg-gold-600 transition shadow-luxury">
+          Buyurtma berish →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. WISHLIST DRAWER -->
+  <div id="wishlistDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="wishlistBackdrop" class="absolute inset-0 bg-choco-950/60 backdrop-blur-sm"></div>
+    <div class="relative ml-auto w-full max-w-md h-full bg-cream-50 shadow-2xl flex flex-col">
+      <div class="p-6 bg-white border-b border-choco-900/10 flex items-center justify-between">
+        <div>
+          <span class="font-serif text-2xl font-bold text-choco-900">Sevimli Shirinliklar</span>
+          <p class="text-xs text-choco-700">Saqlangan mahsulotlar ro‘yxati</p>
+        </div>
+        <button id="closeWishlistBtn" class="p-2 rounded-xl hover:bg-blush-100 text-choco-900">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PRODUCT QUICK VIEW MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="productModalBackdrop" class="absolute inset-0 bg-choco-950/65 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProductModal()" class="absolute right-4 top-4 z-20 w-10 h-10 rounded-full bg-white/90 text-choco-900 hover:bg-gold-500 hover:text-white flex items-center justify-center shadow-md transition">✕</button>
+      <div id="productModalBody" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Product details injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CHECKOUT MODAL (ALL 14 REGIONS + CASCADING DISTRICTS) -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
+    <div id="checkoutBackdrop" class="absolute inset-0 bg-choco-950/70 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-4xl bg-cream-50 rounded-3xl shadow-2xl z-10 max-h-[92vh] overflow-y-auto border border-gold-500/30">
+      
+      <!-- Modal Header -->
+      <div class="sticky top-0 z-20 bg-white px-6 py-4 border-b border-choco-900/10 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-gold-600 font-bold">SWEET LUXE Rasmiylashtirish</span>
+          <h3 class="font-serif text-2xl font-bold text-choco-900">Buyurtmani Tasdiqlash</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full hover:bg-blush-100 text-choco-900 flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Customer & Delivery Form -->
+        <form id="checkoutForm" class="lg:col-span-7 space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-choco-900 mb-1">Ism *</label>
+              <input id="orderFirstName" type="text" placeholder="Masalan: Azizbek" class="w-full px-4 py-3 rounded-xl bg-white border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+              <p id="errFirstName" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-choco-900 mb-1">Familiya *</label>
+              <input id="orderLastName" type="text" placeholder="Masalan: Karimov" class="w-full px-4 py-3 rounded-xl bg-white border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+              <p id="errLastName" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-choco-900 mb-1">Telefon raqam (+998) *</label>
+            <input id="orderPhone" type="tel" value="+998 " placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl bg-white border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm font-medium" />
+            <p id="errPhone" class="text-xs text-red-600 mt-1 hidden"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-choco-900 mb-1">Hudud / Viloyatni tanlang *</label>
+              <select id="orderRegion" class="w-full px-4 py-3 rounded-xl bg-white border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm">
+                <option value="">-- Viloyatni tanlang --</option>
+              </select>
+              <p id="errRegion" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-choco-900 mb-1">Tuman / Shaharni tanlang *</label>
+              <select id="orderDistrict" disabled class="w-full px-4 py-3 rounded-xl bg-white border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm disabled:bg-cream-100 disabled:text-choco-700/60">
+                <option value="">Avval viloyatni tanlang</option>
+              </select>
+              <p id="errDistrict" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-choco-900 mb-1">To‘liq yetkazib berish manzili *</label>
+            <input id="orderAddress" type="text" placeholder="Ko‘cha nomi, uy raqami, xonadon, mo‘ljal..." class="w-full px-4 py-3 rounded-xl bg-white border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+            <p id="errAddress" class="text-xs text-red-600 mt-1 hidden"></p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-choco-900 mb-1">Qo‘shimcha izoh (ixtiyoriy)</label>
+            <textarea id="orderNotes" rows="2" placeholder="Tort ustiga yozuv, yetkazish vaqti yoki maxsus istaklar..." class="w-full px-4 py-3 rounded-xl bg-white border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-choco-900 to-choco-800 hover:from-gold-600 hover:to-gold-500 text-white font-bold text-sm tracking-wide shadow-luxury transition">
+            Buyurtmani tasdiqlash
+          </button>
+        </form>
+
+        <!-- Order Summary Panel -->
+        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-gold-500/25 flex flex-col justify-between">
+          <div>
+            <h4 class="font-serif text-lg font-bold text-choco-900 pb-3 border-b border-choco-900/10">Buyurtma Tarkibi</h4>
+            <div id="checkoutItemsSummary" class="mt-3 space-y-3 max-h-60 overflow-y-auto pr-1">
+              <!-- Summary items injected here -->
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-choco-900/10 space-y-2 text-sm">
+            <div class="flex justify-between text-choco-700">
+              <span>Tanlangan mahsulotlar soni:</span>
+              <span id="checkoutTotalQty" class="font-bold text-choco-900">0 ta</span>
+            </div>
+            <div class="flex justify-between text-choco-700">
+              <span>Mahsulotlar summasi:</span>
+              <span id="checkoutSubtotal" class="font-semibold text-choco-900">0 so‘m</span>
+            </div>
+            <div class="flex justify-between text-choco-700">
+              <span>Yetkazib berish narxi:</span>
+              <span id="checkoutDelivery" class="font-semibold text-choco-900">25 000 so‘m</span>
+            </div>
+            <div class="pt-3 border-t border-choco-900/10 flex justify-between items-center">
+              <span class="font-bold text-choco-900">Umumiy summa:</span>
+              <span id="checkoutGrandTotal" class="font-serif text-2xl font-bold text-gold-600">0 so‘m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. ORDER SUCCESS CELEBRATION MODAL -->
+  <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-choco-950/75 backdrop-blur-md"></div>
+    <div class="relative w-full max-w-lg bg-white rounded-3xl p-8 text-center shadow-2xl border-2 border-gold-500 z-10">
+      <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-white text-4xl flex items-center justify-center shadow-gold animate-float mb-5">
+        🎉
+      </div>
+      <h3 class="font-serif text-2xl sm:text-3xl font-bold text-choco-900 leading-snug">
+        🎉 Buyurtmangiz muvaffaqiyatli tasdiqlandi! SWEET LUXE xizmatini tanlaganingiz uchun rahmat!
+      </h3>
+      <p id="orderSuccessDetails" class="text-sm text-choco-700 mt-4 leading-relaxed"></p>
+      <div class="mt-5 p-3.5 rounded-2xl bg-cream-50 border border-gold-500/20 text-xs text-choco-800">
+        Operatorimiz 5 daqiqa ichida siz bilan bog‘lanib buyurtma tafsilotlarini tasdiqlaydi.
+      </div>
+      <button onclick="closeOrderSuccessModal()" class="mt-6 w-full py-3.5 rounded-2xl bg-choco-900 text-white font-semibold text-sm hover:bg-gold-600 transition">
+        Asosiy sahifaga qaytish
+      </button>
+    </div>
+  </div>
+
+  <!-- 6. AUTHENTICATION MODAL (REGISTER & LOGIN) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="authBackdrop" class="absolute inset-0 bg-choco-950/70 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden z-10 border border-gold-500/30">
+      <div class="bg-choco-900 p-6 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-gold-400 font-bold">SWEET LUXE Club</span>
+          <h3 id="authModalTitle" class="font-serif text-2xl font-bold mt-0.5">Ro‘yxatdan o‘tish</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold-500 text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 border-b border-choco-900/10 bg-cream-50">
+        <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-3.5 text-sm font-bold text-choco-900 border-b-2 border-gold-500 bg-white">Ro‘yxatdan o‘tish</button>
+        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-3.5 text-sm font-semibold text-choco-700 hover:text-choco-900">Tizimga kirish</button>
+      </div>
+
+      <div class="p-6">
+        <!-- Register Form -->
+        <form id="registerForm" class="space-y-3.5" novalidate>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-choco-900 mb-1">Ism *</label>
+              <input id="regFirstName" type="text" required placeholder="Ismingiz" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-choco-900 mb-1">Familiya *</label>
+              <input id="regLastName" type="text" required placeholder="Familiyangiz" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-choco-900 mb-1">Telefon raqam *</label>
+            <input id="regPhone" type="tel" required value="+998 " placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-choco-900 mb-1">Email *</label>
+            <input id="regEmail" type="email" required placeholder="name@example.uz" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-choco-900 mb-1">Parol (kamida 6 ta belgi) *</label>
+            <input id="regPassword" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+          </div>
+          <p id="regError" class="text-xs text-red-600 hidden"></p>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-choco-900 text-white font-bold text-sm hover:bg-gold-600 transition">
+            Hisob yaratish
+          </button>
+        </form>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-4 hidden" novalidate>
+          <div>
+            <label class="block text-xs font-bold text-choco-900 mb-1">Email yoki Telefon raqam *</label>
+            <input id="loginIdentifier" type="text" required placeholder="name@example.uz yoki +998..." class="w-full px-3.5 py-3 rounded-xl bg-cream-50 border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-choco-900 mb-1">Parol *</label>
+            <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-3.5 py-3 rounded-xl bg-cream-50 border border-choco-900/15 focus:border-gold-500 focus:outline-none text-sm" />
+          </div>
+          <p id="loginError" class="text-xs text-red-600 hidden"></p>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-choco-900 text-white font-bold text-sm hover:bg-gold-600 transition">
+            Tizimga kirish
+          </button>
+        </form>
+
+        <p class="text-[11px] text-choco-700/80 text-center mt-4">
+          To‘liq server autentifikatsiyasi (JWT / OAuth2) backend API orqali ulanishga tayyor.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <!-- ========================================================= -->
+  <script>
+    // =========================================================================
+    // 1. IMAGE FALLBACK HANDLER (GUARANTEES ZERO BROKEN IMAGES)
+    // =========================================================================
+    function handleImgError(imgEl, labelText = 'SWEET LUXE') {
+      imgEl.onerror = null;
+      const safeLabel = encodeURIComponent(labelText.slice(0, 26));
+      imgEl.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%232C1810"/><stop offset="100%" stop-color="%235C3A2C"/></linearGradient></defs><rect width="600" height="450" fill="url(%23g)"/><circle cx="300" cy="185" r="56" fill="none" stroke="%23C89B54" stroke-width="2"/><text x="300" y="195" font-family="Georgia,serif" font-size="34" fill="%23C89B54" text-anchor="middle">♛</text><text x="300" y="280" font-family="Georgia,serif" font-size="22" fill="%23FDF8F5" text-anchor="middle">${safeLabel}</text><text x="300" y="310" font-family="sans-serif" font-size="12" letter-spacing="4" fill="%23E2C07D" text-anchor="middle">SWEET LUXE</text></svg>`;
+    }
+
+    // =========================================================================
+    // 2. HERO CAROUSEL DATA (6 LUXURY BANNERS)
+    // =========================================================================
+    const HERO_SLIDES = [
+      {
+        badge: "HAUTE PÂTISSERIE • YANGI KOLLEKSIYA",
+        title: "Qirollik Shokoladi va Oltin Zarhal San’ati",
+        subtitle: "100% tabiiy Belgiya shokoladi va mualliflik retseptlari asosida yaratilgan eksklyuziv tortlar.",
+        offer: "Maxsus taklif: Birinchi buyurtmaga -15% chegirma",
+        ctaText: "Premium tortlarni ko‘rish",
+        action: () => quickFilterCategory("Premium tortlar"),
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "MAVSUM XITI • QULUPNAYLI LAZZAT",
+        title: "Yangi Qulupnay va Maskarpone Uyg‘unligi",
+        subtitle: "Har kuni tongda terilgan sarxil qulupnaylar bilan bezatilgan nafis fransuz desertlari.",
+        offer: "2 ta tort xaridiga Parij Macaron to‘plami sovg‘a!",
+        ctaText: "Qulupnayli tortlar",
+        action: () => quickFilterCategory("Qulupnayli tortlar"),
+        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "PARIJ AN’ANALARI • MACARON & ECLAIR",
+        title: "Parijning Eng Mashhur Macaron va Eklerlari",
+        subtitle: "Bodom uni, tabiiy pista pastasi va Madagascar vanili bilan tayyorlangan nozik shirinliklar.",
+        offer: "Maxsus narx: 12 donalik hashamatli quti 185 000 so‘m",
+        ctaText: "Macaronlarni tanlash",
+        action: () => quickFilterCategory("Macaron"),
+        image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "BELGIYA TRUFFEL KOLLEKSIYASI",
+        title: "Qo‘l Mehnati Bilan Yaratilgan Royal Shokoladlar",
+        subtitle: "Yaqinlaringiz va biznes hamkorlaringiz uchun oltin naqshli hashamatli sovg‘a to‘plamlari.",
+        offer: "Barcha sovg‘a to‘plamlariga -20% chegirma",
+        ctaText: "Sovg‘a to‘plamlari",
+        action: () => quickFilterCategory("Maxsus sovg‘a to‘plamlari"),
+        image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "KREMLI MUKAMMALLIK • CHEESECAKE",
+        title: "Nyu-York va San-Sebastyan Cheesecake San’ati",
+        subtitle: "Mayin pishloqli krem va karamellashtirilgan qobiq — haqiqiy gurmeler tanlovi.",
+        offer: "Har bir cheesecake bilan issiq shokolad sousi bepul",
+        ctaText: "Cheesecake kolleksiyasi",
+        action: () => quickFilterCategory("Cheesecake"),
+        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "TEZKOR SOVUTKICHLI YETKAZIB BERISH",
+        title: "O‘zbekiston Bo‘ylab 14 Hududga Mukammal Yetkazish",
+        subtitle: "Buyurtmangiz maxsus termo-qutilarda o‘z ko‘rinishi va ta’mini yo‘qotmagan holda yetib boradi.",
+        offer: "500 000 so‘mdan yuqori xaridlarga yetkazish BEPUL",
+        ctaText: "Barcha shirinliklar (64)",
+        action: () => quickFilterGroup("all"),
+        image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1600&q=85"
+      }
+    ];
+
+    // =========================================================================
+    // 3. 14 CATEGORIES & 64 UNIQUE DESSERT PRODUCTS (64 DISTINCT UNSPLASH PHOTOS)
+    // =========================================================================
+    const CATEGORIES = [
+      "Premium tortlar",
+      "Shokoladli tortlar",
+      "Qulupnayli tortlar",
+      "Cheesecake",
+      "Cupcake",
+      "Donut",
+      "Macaron",
+      "Eclair",
+      "Tiramisu",
+      "Brownie",
+      "Shokoladlar",
+      "Muzqaymoqli desertlar",
+      "Mevali shirinliklar",
+      "Maxsus sovg‘a to‘plamlari"
+    ];
+
+    const PRODUCTS = [
+      // 1. Premium tortlar (5)
+      {
+        id: 1,
+        name: "Oltin Qirollik Velvet Torti",
+        category: "Premium tortlar",
+        price: 480000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: true,
+        weight: "1.8 kg",
+        desc: "24 karatli iste’mol oltin barglari, Madagascar vanili va maskarpone kremi bilan bezatilgan qirollik torti.",
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        name: "Parij Pista va Malina Imperatori",
+        category: "Premium tortlar",
+        price: 520000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "2.0 kg",
+        desc: "Eron pistasi pastasi, yangi malina konfisi va mayin biskvit qatlamlaridan iborat mualliflik asari.",
+        image: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        name: "Oq Marvarid Rafaello Prestige",
+        category: "Premium tortlar",
+        price: 440000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: true,
+        weight: "1.6 kg",
+        desc: "Qovurilgan bodom, kokos qaymog‘i va oq Belgiya shokoladi ganashi bilan qoplangan nafis tort.",
+        image: "https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        name: "Karamel va Funduk Praline Luxe",
+        category: "Premium tortlar",
+        price: 465000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "1.7 kg",
+        desc: "Sho‘r karamel, qarsildoq funduk praline va sutli shokolad mussi uyg‘unligidagi hashamatli tort.",
+        image: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5,
+        name: "Atirgul va Lichi Symphony Torti",
+        category: "Premium tortlar",
+        price: 495000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: true,
+        weight: "1.8 kg",
+        desc: "Damashq atirguli essensiyasi, lichi mevasi va yengil qaymoqli krem bilan bezatilgan nafis tort.",
+        image: "https://images.unsplash.com/photo-1519340333755-56e9c1d04579?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 2. Shokoladli tortlar (5)
+      {
+        id: 6,
+        name: "Belgiya Qora Truffel Torti",
+        category: "Shokoladli tortlar",
+        price: 390000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: false,
+        weight: "1.5 kg",
+        desc: "72% li Callebaut achchiq shokoladi va baxmaldek mayin truffel kremidan tayyorlangan klassika.",
+        image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 7,
+        name: "Uch Xil Shokolad (Tri-Choco)",
+        category: "Shokoladli tortlar",
+        price: 410000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "1.6 kg",
+        desc: "Qora, sutli va oq Belgiya shokoladi musslarining uch qavatli mukammal uyg‘unligi.",
+        image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 8,
+        name: "Shokoladli Snickers Royal",
+        category: "Shokoladli tortlar",
+        price: 375000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "1.6 kg",
+        desc: "Qovurilgan yeryong‘oq, uy karameli, shokoladli biskvit va qaymoqli krem.",
+        image: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 9,
+        name: "Praga Premium Ganash Torti",
+        category: "Shokoladli tortlar",
+        price: 360000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: true,
+        weight: "1.4 kg",
+        desc: "O‘rik murabbosi qatlami va quyuq shokoladli ganash bilan qoplangan afsonaviy retsept.",
+        image: "https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 10,
+        name: "Ferrero Rocher Hazelnut Torti",
+        category: "Shokoladli tortlar",
+        price: 430000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "1.7 kg",
+        desc: "Nutella kremi, qarsildoq vafli bo‘laklari va butun funduk yong‘oqlari bilan bezatilgan tort.",
+        image: "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 3. Qulupnayli tortlar (5)
+      {
+        id: 11,
+        name: "Qulupnayli Fraisier Fransuz Torti",
+        category: "Qulupnayli tortlar",
+        price: 420000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: true,
+        weight: "1.5 kg",
+        desc: "Sarxil qulupnaylar, diplomat kremi va bodomli biskvitdan iborat klassik Parij torti.",
+        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 12,
+        name: "Qulupnay va Qaymoqli Bulut",
+        category: "Qulupnayli tortlar",
+        price: 385000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: false,
+        weight: "1.4 kg",
+        desc: "Yengil vanilli shifon biskvit, tabiiy qaymoq va qulupnay pyuresi bilan tayyorlangan tort.",
+        image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 13,
+        name: "Qizil Baxmal va Qulupnay Luxe",
+        category: "Qulupnayli tortlar",
+        price: 410000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "1.6 kg",
+        desc: "Red Velvet biskviti, Philadelphia pishloqli krem va yangi qulupnaylar uyg‘unligi.",
+        image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 14,
+        name: "Oq Shokolad va Qulupnay Mussi",
+        category: "Qulupnayli tortlar",
+        price: 435000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: true,
+        weight: "1.5 kg",
+        desc: "Ipakdek mayin oq shokolad mussi va nordon-shirin qulupnay jele qatlamli tort.",
+        image: "https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 15,
+        name: "Qulupnayli Mille-Feuille Napoleon",
+        category: "Qulupnayli tortlar",
+        price: 395000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: false,
+        weight: "1.4 kg",
+        desc: "Qarsildoq qatlama xamir, vanilli zavarnoy krem va yangi qulupnay bo‘laklari.",
+        image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 4. Cheesecake (5)
+      {
+        id: 16,
+        name: "Klassik Nyu-York Cheesecake",
+        category: "Cheesecake",
+        price: 340000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "1.3 kg",
+        desc: "Tabiiy krem-pishloq, sariyog‘li pechenye asosi va Madagascar vanili bilan pishirilgan cheesecake.",
+        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 17,
+        name: "San-Sebastyan Kuydirilgan Cheesecake",
+        category: "Cheesecake",
+        price: 365000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: true,
+        weight: "1.3 kg",
+        desc: "Ispaniya retsepti bo‘yicha karamellashtirilgan ustki qatlamli, ichi qaymoqdek eruvchi cheesecake.",
+        image: "https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 18,
+        name: "Chernika va Lavanda Cheesecake",
+        category: "Cheesecake",
+        price: 355000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "1.3 kg",
+        desc: "O‘rmon chernikasi konfisi va mayin pishloqli krem uyg‘unligidagi nafis desert.",
+        image: "https://images.unsplash.com/photo-1508737027454-e6454ef45afd?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 19,
+        name: "Pista va Oq Shokolad Cheesecake",
+        category: "Cheesecake",
+        price: 390000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: true,
+        weight: "1.4 kg",
+        desc: "Sitsiliya pistasi pastasi va qovurilgan pista bo‘laklari bilan boyitilgan premium cheesecake.",
+        image: "https://images.unsplash.com/photo-1567327613485-fbc7bf196198?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 20,
+        name: "Sho‘r Karamel va Pekan Cheesecake",
+        category: "Cheesecake",
+        price: 375000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "1.4 kg",
+        desc: "Issiq karamel sousi va qarsildoq pekan yong‘oqlari bilan bezatilgan gurme cheesecake.",
+        image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 5. Cupcake (5)
+      {
+        id: 21,
+        name: "Qulupnayli Atirgul Cupcake (6 dona)",
+        category: "Cupcake",
+        price: 135000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "650 g",
+        desc: "Atirgul shaklida bezatilgan och pushti maskarpone kremi va qulupnay nachinkali kapkeyklar.",
+        image: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 22,
+        name: "Belgiya Shokoladli Ganash Cupcake (6 dona)",
+        category: "Cupcake",
+        price: 145000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "680 g",
+        desc: "Nam shokoladli keks, ichida suyuq karamel va ustida quyuq shokoladli krem.",
+        image: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 23,
+        name: "Vanil va Oltin Marvarid Cupcake (6 dona)",
+        category: "Cupcake",
+        price: 140000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: true,
+        weight: "640 g",
+        desc: "Madagascar vanilli biskvit, qaymoqli pishloq kremi va oltin shakar marvaridlari.",
+        image: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 24,
+        name: "Red Velvet Cream Cupcake (6 dona)",
+        category: "Cupcake",
+        price: 145000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: false,
+        weight: "660 g",
+        desc: "Baxmaldek qizil keks va klassik oq krem-chiz shapkasi bilan bezatilgan to‘plam.",
+        image: "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 25,
+        name: "Limon va Meringue Cupcake (6 dona)",
+        category: "Cupcake",
+        price: 130000,
+        rating: 4.7,
+        bestseller: false,
+        isNew: true,
+        weight: "620 g",
+        desc: "Tetiklantiruvchi limon kurdi nachinkasi va kuydirilgan havo meringuesi bilan.",
+        image: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 6. Donut (5)
+      {
+        id: 26,
+        name: "Pushti Qulupnay Glazurli Donut (4 dona)",
+        category: "Donut",
+        price: 88000,
+        rating: 4.8,
+        bestseller: true,
+        isNew: false,
+        weight: "420 g",
+        desc: "Yumshoq briosh xamiri, tabiiy qulupnay glazuri va rangli bezaklar.",
+        image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 27,
+        name: "Qora Shokolad va Funduk Donut (4 dona)",
+        category: "Donut",
+        price: 95000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "450 g",
+        desc: "Belgiya shokoladi bilan qoplangan, ichi shokoladli kremga to‘la ponchiklar.",
+        image: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 28,
+        name: "Pista va Oq Shokolad Donut (4 dona)",
+        category: "Donut",
+        price: 105000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: true,
+        weight: "440 g",
+        desc: "Pista kremi nachinkasi va maydalangan yashil pista sepilgan premium donutlar.",
+        image: "https://images.unsplash.com/photo-1631397833242-fc6213046352?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 29,
+        name: "Karamel Lotus Biscoff Donut (4 dona)",
+        category: "Donut",
+        price: 98000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "440 g",
+        desc: "Belgiya Lotus karamel pastasi va qarsildoq pechenye uvoqlari bilan.",
+        image: "https://images.unsplash.com/photo-1556913396-7a3c459ef68e?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 30,
+        name: "Vanilli Krem-Bryule Donut (4 dona)",
+        category: "Donut",
+        price: 92000,
+        rating: 4.7,
+        bestseller: false,
+        isNew: true,
+        weight: "430 g",
+        desc: "Qarsildoq karamel qobig‘i va ichida mayin vanilli zavarnoy krem.",
+        image: "https://images.unsplash.com/photo-1612240498936-65f5101365d2?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 7. Macaron (5)
+      {
+        id: 31,
+        name: "Parij Assorti Macaron Qutisi (12 dona)",
+        category: "Macaron",
+        price: 185000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: false,
+        weight: "360 g",
+        desc: "Malina, pista, sho‘r karamel, shokolad, vanil va qora smorodina ta’mli fransuz makaronlari.",
+        image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 32,
+        name: "Pushti Atirgul va Malina Macaron (8 dona)",
+        category: "Macaron",
+        price: 135000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: true,
+        weight: "240 g",
+        desc: "Bodom unidan tayyorlangan nozik qobiq va malina-atirgul ganashi.",
+        image: "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 33,
+        name: "Sitsiliya Pistasi Macaron (8 dona)",
+        category: "Macaron",
+        price: 145000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "240 g",
+        desc: "100% tabiiy qovurilgan pista pastasi va oq shokolad kremi bilan.",
+        image: "https://images.unsplash.com/photo-1548848221-0c2e497ed557?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 34,
+        name: "Qirollik Oltin Macaron To‘plami (24 dona)",
+        category: "Macaron",
+        price: 340000,
+        rating: 5.0,
+        bestseller: false,
+        isNew: true,
+        weight: "720 g",
+        desc: "Maxsus bayramona tasmali hashamatli qutida 24 dona sara fransuz makaronlari.",
+        image: "https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 35,
+        name: "Shokolad va Espresso Macaron (8 dona)",
+        category: "Macaron",
+        price: 135000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "240 g",
+        desc: "Arabika qahvasi va qora Belgiya shokoladi uyg‘unligidagi xushbo‘y makaronlar.",
+        image: "https://images.unsplash.com/photo-1520962880247-cfaf541c8724?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 8. Eclair (4)
+      {
+        id: 36,
+        name: "Klassik Fransuz Shokoladli Eclair (4 dona)",
+        category: "Eclair",
+        price: 115000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "400 g",
+        desc: "Zavarnoy xamir, shokoladli diplomat kremi va yaltiroq shokolad glazuri.",
+        image: "https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 37,
+        name: "Pista va Oltin Bargli Eclair (4 dona)",
+        category: "Eclair",
+        price: 130000,
+        rating: 5.0,
+        bestseller: false,
+        isNew: true,
+        weight: "420 g",
+        desc: "Mayin pista kremi bilan to‘ldirilgan va oltin zarhal bilan bezatilgan eklerlar.",
+        image: "https://images.unsplash.com/photo-1612201142855-7873bc1661b4?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 38,
+        name: "Qulupnay va Vanil Eclair (4 dona)",
+        category: "Eclair",
+        price: 120000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "410 g",
+        desc: "Madagascar vanili kremi va yangi qulupnay bo‘laklari bilan bezatilgan.",
+        image: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 39,
+        name: "Sho‘r Karamel va Kofe Eclair (4 dona)",
+        category: "Eclair",
+        price: 122000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "410 g",
+        desc: "Karamelli glazur va espresso qaymoqli kremi bilan tayyorlangan nafis desert.",
+        image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 9. Tiramisu (4)
+      {
+        id: 40,
+        name: "Klassik Italyan Tiramisu (4 porsiya)",
+        category: "Tiramisu",
+        price: 165000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: false,
+        weight: "600 g",
+        desc: "Savoyardi pechenyesi, yangi damlangan espresso, haqiqiy Italyan maskarpone va kakao.",
+        image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 41,
+        name: "Qulupnayli Oq Tiramisu",
+        category: "Tiramisu",
+        price: 175000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: true,
+        weight: "620 g",
+        desc: "Qulupnay siropiga shimdirilgan savoyardi va oq shokoladli maskarpone kremi.",
+        image: "https://images.unsplash.com/photo-1542124948-dc391252a940?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 42,
+        name: "Pista va Matcha Tiramisu",
+        category: "Tiramisu",
+        price: 185000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: true,
+        weight: "600 g",
+        desc: "Yapon matcha choyi va Sitsiliya pistasi kremi bilan tayyorlangan zamonaviy tiramisu.",
+        image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 43,
+        name: "Shokoladli Truffel Tiramisu",
+        category: "Tiramisu",
+        price: 180000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: false,
+        weight: "640 g",
+        desc: "Qora shokolad qatlamlari va espresso maskarpone kremi uyg‘unligi.",
+        image: "https://images.unsplash.com/photo-1586040140378-b5634cb4c8fc?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 10. Brownie (4)
+      {
+        id: 44,
+        name: "Fudge Belgiya Shokoladli Brownie (6 dona)",
+        category: "Brownie",
+        price: 145000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "540 g",
+        desc: "Qarsildoq ustki qobiq va ichi nam, quyuq eritilgan shokoladli klassik brauni.",
+        image: "https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 45,
+        name: "Yong‘oq va Sho‘r Karamel Brownie (6 dona)",
+        category: "Brownie",
+        price: 155000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: false,
+        weight: "560 g",
+        desc: "Qovurilgan grek yong‘og‘i va uy karameli quyilgan hashamatli brauni.",
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 46,
+        name: "Cheesecake Swirl Brownie (6 dona)",
+        category: "Brownie",
+        price: 160000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: true,
+        weight: "570 g",
+        desc: "Qora shokoladli brauni va mayin krem-pishloq marmar naqshlari uyg‘unligi.",
+        image: "https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 47,
+        name: "Olcha va Qora Shokolad Brownie (6 dona)",
+        category: "Brownie",
+        price: 155000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "550 g",
+        desc: "Nordon-shirin olcha mevalari va 70% li qora shokoladli boy ta’m.",
+        image: "https://images.unsplash.com/photo-1589375025852-a66cdd127efb?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 11. Shokoladlar (5)
+      {
+        id: 48,
+        name: "Qo‘l Mehnati Belgiya Truffellari (16 dona)",
+        category: "Shokoladlar",
+        price: 230000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: false,
+        weight: "320 g",
+        desc: "Kakao, oltin kukuni, kokos va maydalangan pista bilan qoplangan mualliflik truffellari.",
+        image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 49,
+        name: "Dubay Pista va Kunafa Shokolad Plitkasi",
+        category: "Shokoladlar",
+        price: 145000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: true,
+        weight: "250 g",
+        desc: "Qovurilgan qarsildoq kataifi xamiri, tabiiy pista pastasi va sutli Belgiya shokoladi.",
+        image: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 50,
+        name: "Qulupnayli Oq Shokolad Medalyonlari",
+        category: "Shokoladlar",
+        price: 165000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "280 g",
+        desc: "Sublimatsiya qilingan qulupnay, bodom va atirgul yaproqlari bilan bezatilgan shokolad.",
+        image: "https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 51,
+        name: "Grand Cru 85% Qora Shokolad Assorti",
+        category: "Shokoladlar",
+        price: 210000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: false,
+        weight: "300 g",
+        desc: "Ekvador va Madagaskar kakao loviyalaridan tayyorlangan elit qora shokolad konfetlari.",
+        image: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 52,
+        name: "Shokoladli Qulupnay Buketi (15 dona)",
+        category: "Shokoladlar",
+        price: 260000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: true,
+        weight: "550 g",
+        desc: "Sutli va pushti Ruby shokoladiga botirilgan sarxil qirollik qulupnaylari to‘plami.",
+        image: "https://images.unsplash.com/photo-1571506165871-ee72a35bc9d4?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 12. Muzqaymoqli desertlar (4)
+      {
+        id: 53,
+        name: "Madagascar Vanil va Karamel Gelato",
+        category: "Muzqaymoqli desertlar",
+        price: 95000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: false,
+        weight: "450 g",
+        desc: "Tabiiy sut qaymog‘i, vanil urug‘lari va issiq karamel tomchilari bilan italyan gelatosi.",
+        image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 54,
+        name: "Belgiya Shokoladi va Brownie Parfe",
+        category: "Muzqaymoqli desertlar",
+        price: 110000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "480 g",
+        desc: "Qora shokoladli muzqaymoq, brauni bo‘laklari va qovurilgan funduk yong‘oqlari.",
+        image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 55,
+        name: "Qulupnay va Malina Sorbet Triosi",
+        category: "Muzqaymoqli desertlar",
+        price: 90000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: true,
+        weight: "420 g",
+        desc: "100% tabiiy o‘rmon mevalari pyuresidan tayyorlangan yengil va tetiklantiruvchi sorbet.",
+        image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 56,
+        name: "Sitsiliya Pistasi va Bodom Semifreddo",
+        category: "Muzqaymoqli desertlar",
+        price: 125000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: true,
+        weight: "460 g",
+        desc: "Muzlatilgan qaymoqli italyan deserti, pista pastasi va asal bilan.",
+        image: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 13. Mevali shirinliklar (4)
+      {
+        id: 57,
+        name: "Pavlova Beze va O‘rmon Mevalari",
+        category: "Mevali shirinliklar",
+        price: 145000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: false,
+        weight: "450 g",
+        desc: "Tashqi tomoni qarsildoq, ichi yumshoq beze, maskarpone kremi va yangi rezavorlar.",
+        image: "https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 58,
+        name: "Mango va Marakuyya Panna Cotta (4 dona)",
+        category: "Mevali shirinliklar",
+        price: 135000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: true,
+        weight: "520 g",
+        desc: "Ipakdek vanilli qaymoqli panna-kotta va tropik mango-marakuyya sousi.",
+        image: "https://images.unsplash.com/photo-1488477304112-4944851de03d?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 59,
+        name: "Mevali Tartaletka Assorti (6 dona)",
+        category: "Mevali shirinliklar",
+        price: 150000,
+        rating: 4.8,
+        bestseller: false,
+        isNew: false,
+        weight: "540 g",
+        desc: "Qumoq savatchalar ichida vanilli krem va qulupnay, chernika, malina, kivi mevalari.",
+        image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 60,
+        name: "Anjir va Asalli Mascarpone Tart",
+        category: "Mevali shirinliklar",
+        price: 165000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: true,
+        weight: "560 g",
+        desc: "Yangi qora anjir bo‘laklari, tog‘ asali va bodomli krem bilan pishirilgan tart.",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // 14. Maxsus sovg‘a to‘plamlari (4)
+      {
+        id: 61,
+        name: "SWEET LUXE Grand Royal Box",
+        category: "Maxsus sovg‘a to‘plamlari",
+        price: 680000,
+        rating: 5.0,
+        bestseller: true,
+        isNew: true,
+        weight: "1.9 kg",
+        desc: "Oltin naqshli baxmal qutida 12 ta makaron, 16 ta Belgiya truffeli, Dubay shokoladi va mini tort.",
+        image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 62,
+        name: "Romantik Pushti Kompliment To‘plami",
+        category: "Maxsus sovg‘a to‘plamlari",
+        price: 390000,
+        rating: 4.9,
+        bestseller: true,
+        isNew: false,
+        weight: "1.1 kg",
+        desc: "Shokoladli qulupnaylar, 8 dona atirgulli makaron va yurak shaklidagi bento-tort.",
+        image: "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 63,
+        name: "VIP Biznes & Korporativ Sovg‘a Qutisi",
+        category: "Maxsus sovg‘a to‘plamlari",
+        price: 550000,
+        rating: 5.0,
+        bestseller: false,
+        isNew: false,
+        weight: "1.5 kg",
+        desc: "Qora shokolad kolleksiyasi, qovurilgan yong‘oqli truffellar va maxsus tabrik otkritkasi.",
+        image: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 64,
+        name: "Oilaviy Bayramona Degustatsiya Seti",
+        category: "Maxsus sovg‘a to‘plamlari",
+        price: 490000,
+        rating: 4.9,
+        bestseller: false,
+        isNew: true,
+        weight: "1.7 kg",
+        desc: "4 xil ekler, 4 ta kapkeyk, 6 ta brauni va 8 ta makarondan iborat katta oilaviy to‘plam.",
+        image: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    // =========================================================================
+    // 4. COMPLETE UZBEKISTAN REGIONS & CASCADING DISTRICTS (14 REGIONS)
+    // =========================================================================
+    const UZBEKISTAN_REGIONS = {
+      "Toshkent shahri": [
+        "Bektemir tumani", "Chilonzor tumani", "Mirobod tumani", "Mirzo Ulug‘bek tumani",
+        "Olmazor tumani", "Sergeli tumani", "Shayxontohur tumani", "Uchtepa tumani",
+        "Yakkasaroy tumani", "Yashnobod tumani", "Yunusobod tumani", "Yangihayot tumani"
+      ],
+      "Toshkent viloyati": [
+        "Nurafshon shahri", "Angren shahri", "Bekobod shahri", "Chirchiq shahri", "Olmaliq shahri",
+        "Ohangaron shahri", "Yangiyo‘l shahri", "Bekobod tumani", "Bo‘ka tumani", "Bo‘stonliq tumani",
+        "Chinoz tumani", "Qibray tumani", "Ohangaron tumani", "Oqqo‘rg‘on tumani", "Parkent tumani",
+        "Piskent tumani", "Quyi Chirchiq tumani", "O‘rta Chirchiq tumani", "Toshkent tumani",
+        "Yangiyo‘l tumani", "Yuqori Chirchiq tumani", "Zangiota tumani"
+      ],
+      "Andijon viloyati": [
+        "Andijon shahri", "Xonobod shahri", "Andijon tumani", "Asaka tumani", "Baliqchi tumani",
+        "Bo‘ston tumani", "Buloqboshi tumani", "Izboskan tumani", "Jalaquduq tumani", "Xo‘jaobod tumani",
+        "Qo‘rg‘ontepa tumani", "Marhamat tumani", "Oltinko‘l tumani", "Paxtaobod tumani",
+        "Shahrixon tumani", "Ulug‘nor tumani"
+      ],
+      "Buxoro viloyati": [
+        "Buxoro shahri", "Kogon shahri", "Buxoro tumani", "G‘ijduvon tumani", "Jondor tumani",
+        "Kogon tumani", "Olot tumani", "Peshku tumani", "Qorako‘l tumani", "Qorovulbozor tumani",
+        "Romitan tumani", "Shofirkon tumani", "Vobkent tumani"
+      ],
+      "Farg‘ona viloyati": [
+        "Farg‘ona shahri", "Marg‘ilon shahri", "Qo‘qon shahri", "Quvasoy shahri", "Bag‘dod tumani",
+        "Beshariq tumani", "Buvayda tumani", "Dang‘ara tumani", "Farg‘ona tumani", "Furqat tumani",
+        "O‘zbekiston tumani", "Oltiariq tumani", "Qo‘shtepa tumani", "Quva tumani", "Rishton tumani",
+        "So‘x tumani", "Toshloq tumani", "Uchko‘prik tumani", "Yozyovon tumani"
+      ],
+      "Jizzax viloyati": [
+        "Jizzax shahri", "Arnasoy tumani", "Baxmal tumani", "Do‘stlik tumani", "Forish tumani",
+        "G‘allaorol tumani", "Mirzacho‘l tumani", "Paxtakor tumani", "Sharof Rashidov tumani",
+        "Yangiobod tumani", "Zafarobod tumani", "Zarbdor tumani", "Zomin tumani"
+      ],
+      "Xorazm viloyati": [
+        "Urganch shahri", "Xiva shahri", "Bog‘ot tumani", "Gurlan tumani", "Hazorasp tumani",
+        "Xiva tumani", "Xonqa tumani", "Qo‘shko‘pir tumani", "Shovot tumani", "Tuproqqal’a tumani",
+        "Urganch tumani", "Yangiariq tumani", "Yangibozor tumani"
+      ],
+      "Namangan viloyati": [
+        "Namangan shahri", "Chortoq tumani", "Chust tumani", "Kosonsoy tumani", "Mingbuloq tumani",
+        "Namangan tumani", "Norin tumani", "Pop tumani", "To‘raqo‘rg‘on tumani", "Uchqo‘rg‘on tumani",
+        "Uychi tumani", "Yangiqo‘rg‘on tumani", "Davlatobod tumani", "Yangi Namangan tumani"
+      ],
+      "Navoiy viloyati": [
+        "Navoiy shahri", "Zarafshon shahri", "G‘ozg‘on shahri", "Karmana tumani", "Konimex tumani",
+        "Navbahor tumani", "Nurota tumani", "Qiziltepa tumani", "Tomdi tumani", "Uchquduq tumani",
+        "Xatirchi tumani"
+      ],
+      "Qashqadaryo viloyati": [
+        "Qarshi shahri", "Shahrisabz shahri", "Chiroqchi tumani", "Dehqonobod tumani", "G‘uzor tumani",
+        "Kamashi tumani", "Karshi tumani", "Kasbi tumani", "Kitob tumani", "Ko‘kdala tumani",
+        "Koson tumani", "Mirishkor tumani", "Muborak tumani", "Nishon tumani", "Shahrisabz tumani",
+        "Yakkabog‘ tumani"
+      ],
+      "Samarqand viloyati": [
+        "Samarqand shahri", "Kattaqo‘rg‘on shahri", "Bulung‘ur tumani", "Ishtixon tumani", "Jomboy tumani",
+        "Kattaqo‘rg‘on tumani", "Narpay tumani", "Nurobod tumani", "Oqdaryo tumani", "Pastdarg‘om tumani",
+        "Paxtachi tumani", "Payariq tumani", "Qo‘shrabot tumani", "Samarqand tumani", "Toyloq tumani",
+        "Urgut tumani"
+      ],
+      "Sirdaryo viloyati": [
+        "Guliston shahri", "Shirin shahri", "Yangiyer shahri", "Boyovut tumani", "Guliston tumani",
+        "Mirzaobod tumani", "Oqoltin tumani", "Sardoba tumani", "Sayxunobod tumani", "Sirdaryo tumani",
+        "Xovos tumani"
+      ],
+      "Surxondaryo viloyati": [
+        "Termiz shahri", "Angor tumani", "Bandixon tumani", "Boysun tumani", "Denov tumani",
+        "Jarqo‘rg‘on tumani", "Muzrabot tumani", "Oltinsoy tumani", "Qiziriq tumani", "Qumqo‘rg‘on tumani",
+        "Sariosiyo tumani", "Sherobod tumani", "Sho‘rchi tumani", "Termiz tumani", "Uzun tumani"
+      ],
+      "Qoraqalpog‘iston Respublikasi": [
+        "Nukus shahri", "Amudaryo tumani", "Beruniy tumani", "Bo‘zatov tumani", "Chimboy tumani",
+        "Ellikqal’a tumani", "Kegeyli tumani", "Mo‘ynoq tumani", "Nukus tumani", "Qanliko‘l tumani",
+        "Qo‘ng‘irot tumani", "Qorao‘zak tumani", "Shumanay tumani", "Taxtako‘pir tumani",
+        "Taxiatosh tumani", "To‘rtko‘l tumani", "Xo‘jayli tumani"
+      ]
+    };
+
+    const FAQ_ITEMS = [
+      {
+        q: "Buyurtmani necha soat oldin berish kerak?",
+        a: "Katalogdagi barcha standart tortlar va shirinliklar har kuni tayyorlanadi va buyurtma berilgan kundan boshlab 60–90 daqiqa ichida yetkaziladi. Maxsus katta to‘y tortlari uchun 1–2 kun oldin buyurtma berish tavsiya etiladi."
+      },
+      {
+        q: "Yetkazib berish narxi qancha va qachon bepul bo‘ladi?",
+        a: "Standart yetkazib berish narxi 25 000 so‘mni tashkil etadi. Agar buyurtmangizning umumiy summasi 500 000 so‘m yoki undan yuqori bo‘lsa, yetkazib berish mutlaqo BEPUL!"
+      },
+      {
+        q: "Tort ustiga shaxsiy tabrik yozuvi yozdirish mumkinmi?",
+        a: "Albatta! Buyurtmani rasmiylashtirish jarayonida 'Qo‘shimcha izoh' maydoniga kerakli matnni yozib qoldiring. Shef-konditerlarimiz uni oltin yoki oq shokolad bilan bepul yozib berishadi."
+      },
+      {
+        q: "Shirinliklar tarkibida tabiiy mahsulotlar ishlatiladimi?",
+        a: "Ha, SWEET LUXE faqat 100% tabiiy Belgiya shokoladi (Callebaut), haqiqiy qaymoq, sariyog‘ va sarxil mevalardan foydalanadi. Sun’iy qo‘shimchalar ishlatilmaydi."
+      },
+      {
+        q: "Viloyatlarga yetkazib berish qanday amalga oshiriladi?",
+        a: "O‘zbekistonning barcha 12 ta viloyati va Qoraqalpog‘iston Respublikasi markazlariga maxsus sovutkichli transportlar va termo-qutilar yordamida xavfsiz yetkazib beramiz."
+      }
+    ];
+
+    // =========================================================================
+    // 5. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    let state = {
+      cart: JSON.parse(localStorage.getItem('sweetLuxeCart') || '[]'),
+      wishlist: JSON.parse(localStorage.getItem('sweetLuxeWishlist') || '[]'),
+      user: JSON.parse(localStorage.getItem('sweetLuxeUser') || 'null'),
+      activeCategory: 'all',
+      specialFilter: 'all', // 'all' | 'bestseller' | 'new'
+      searchQuery: '',
+      sortBy: 'default',
+      currentSlide: 0
+    };
+
+    function saveCart() {
+      localStorage.setItem('sweetLuxeCart', JSON.stringify(state.cart));
+      updateCartUI();
+    }
+
+    function saveWishlist() {
+      localStorage.setItem('sweetLuxeWishlist', JSON.stringify(state.wishlist));
+      updateWishlistUI();
+    }
+
+    function formatPrice(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so‘m";
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-700' : 'bg-choco-900 border border-gold-500/50';
+      toast.className = `${bg} text-white px-5 py-3.5 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+      toast.innerHTML = `<span class="text-gold-400 text-base">${type === 'error' ? '⚠️' : '✦'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 6. HERO CAROUSEL RENDERING & CONTROLS
+    // =========================================================================
+    let carouselTimer = null;
+
+    function initCarousel() {
+      const container = document.getElementById('heroCarousel');
+      const dotsContainer = document.getElementById('carouselDots');
+
+      container.innerHTML = HERO_SLIDES.map((slide, idx) => `
+        <div class="carousel-slide ${idx === 0 ? 'active' : ''} absolute inset-0 w-full h-full">
+          <img src="${slide.image}" alt="${slide.title}" onerror="handleImgError(this, 'SWEET LUXE')" class="w-full h-full object-cover object-center scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-r from-choco-950/90 via-choco-950/65 to-choco-950/25"></div>
+          <div class="relative z-10 max-w-7xl mx-auto h-full px-6 sm:px-10 lg:px-16 flex items-center">
+            <div class="max-w-2xl text-white space-y-4 sm:space-y-5">
+              <span class="inline-block px-3.5 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-400 text-[11px] sm:text-xs font-bold tracking-widest uppercase">
+                ${slide.badge}
+              </span>
+              <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+                ${slide.title}
+              </h1>
+              <p class="text-sm sm:text-base text-cream-100/90 leading-relaxed max-w-xl">
+                ${slide.subtitle}
+              </p>
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm text-gold-400 font-semibold">
+                <span>🎁</span>
+                <span>${slide.offer}</span>
+              </div>
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button onclick="HERO_SLIDES[${idx}].action()" class="px-7 py-3.5 rounded-2xl bg-gold-500 hover:bg-gold-400 text-choco-950 font-bold text-xs sm:text-sm transition shadow-gold">
+                  ${slide.ctaText} →
+                </button>
+                <a href="#offers" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs sm:text-sm backdrop-blur-md transition">
+                  Maxsus takliflar
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      dotsContainer.innerHTML = HERO_SLIDES.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" aria-label="Slayd ${idx + 1}" class="carousel-dot h-2.5 rounded-full transition-all ${idx === 0 ? 'w-8 bg-gold-400' : 'w-2.5 bg-white/40 hover:bg-white'}"></button>
+      `).join('');
+
+      startCarouselAutoPlay();
+    }
+
+    function goToSlide(index) {
+      const slides = document.querySelectorAll('.carousel-slide');
+      const dots = document.querySelectorAll('.carousel-dot');
+      if (!slides.length) return;
+
+      state.currentSlide = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+
+      slides.forEach((s, i) => s.classList.toggle('active', i === state.currentSlide));
+      dots.forEach((d, i) => {
+        if (i === state.currentSlide) {
+          d.classList.remove('w-2.5', 'bg-white/40');
+          d.classList.add('w-8', 'bg-gold-400');
+        } else {
+          d.classList.remove('w-8', 'bg-gold-400');
+          d.classList.add('w-2.5', 'bg-white/40');
+        }
+      });
+    }
+
+    function startCarouselAutoPlay() {
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => goToSlide(state.currentSlide + 1), 5500);
+    }
+
+    // =========================================================================
+    // 7. CATALOG FILTERING, SORTING & PRODUCT CARD RENDERING
+    // =========================================================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      const allBtn = `
+        <button onclick="selectCategory('all')" class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition ${state.activeCategory === 'all' ? 'bg-gold-500 text-choco-950 shadow-sm' : 'bg-cream-50 text-choco-800 hover:bg-blush-100'}">
+          Barchasi (${PRODUCTS.length})
+        </button>
+      `;
+
+      const catBtns = CATEGORIES.map(cat => {
+        const count = PRODUCTS.filter(p => p.category === cat).length;
+        const active = state.activeCategory === cat;
+        return `
+          <button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition ${active ? 'bg-gold-500 text-choco-950 shadow-sm' : 'bg-cream-50 text-choco-800 hover:bg-blush-100'}">
+            ${cat} (${count})
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = allBtn + catBtns;
+    }
+
+    function createProductCardHTML(product) {
+      const isFav = state.wishlist.includes(product.id);
+      return `
+        <article class="product-card bg-white rounded-3xl overflow-hidden border border-choco-900/5 flex flex-col justify-between shadow-sm">
+          <div>
+            <!-- Image Wrapper -->
+            <div class="relative aspect-[4/3] overflow-hidden bg-cream-100">
+              <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="handleImgError(this, '${product.name.replace(/'/g, '')}')" class="product-img w-full h-full object-cover" />
+              
+              <!-- Badges -->
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                ${product.bestseller ? '<span class="px-2.5 py-1 rounded-full bg-choco-900/90 text-gold-400 text-[10px] font-bold tracking-wide backdrop-blur-sm">TOP XIT</span>' : ''}
+                ${product.isNew ? '<span class="px-2.5 py-1 rounded-full bg-gold-500 text-choco-950 text-[10px] font-bold tracking-wide">YANGI</span>' : ''}
+              </div>
+
+              <!-- Wishlist Heart Button -->
+              <button onclick="toggleWishlist(${product.id})" aria-label="Sevimlilarga qo‘shish" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-md transition">
+                <svg class="w-4.5 h-4.5 ${isFav ? 'text-red-500 fill-red-500' : 'text-choco-900'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </button>
+
+              <!-- Quick View Overlay Button -->
+              <button onclick="openProductModal(${product.id})" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-choco-900 hover:text-white text-choco-900 text-[11px] font-semibold backdrop-blur-sm shadow transition">
+                Batafsil
+              </button>
+            </div>
+
+            <!-- Content -->
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 text-[11px] mb-1.5">
+                <span class="text-gold-600 font-bold uppercase tracking-wider truncate">${product.category}</span>
+                <span class="flex items-center gap-1 font-bold text-choco-900 shrink-0">
+                  <span class="text-gold-500">★</span> ${product.rating.toFixed(1)}
+                </span>
+              </div>
+
+              <h3 onclick="openProductModal(${product.id})" class="font-serif text-lg font-bold text-choco-900 hover:text-gold-600 cursor-pointer transition line-clamp-1">
+                ${product.name}
+              </h3>
+
+              <p class="text-xs text-choco-700 mt-1.5 line-clamp-2 leading-relaxed">
+                ${product.desc}
+              </p>
+            </div>
+          </div>
+
+          <!-- Price & Add to Cart -->
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-choco-900/5">
+            <div>
+              <span class="text-[10px] text-choco-700 block">${product.weight}</span>
+              <span class="font-serif text-lg font-bold text-choco-900">${formatPrice(product.price)}</span>
+            </div>
+            <button onclick="addToCart(${product.id})" class="px-4 py-2.5 rounded-xl bg-choco-900 hover:bg-gold-600 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm shrink-0">
+              <span>+ Savatga</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProducts() {
+      let filtered = [...PRODUCTS];
+
+      // Category or Group filter
+      if (state.activeCategory === 'GROUP_TORTLAR') {
+        filtered = filtered.filter(p =>
+          ['Premium tortlar', 'Shokoladli tortlar', 'Qulupnayli tortlar', 'Cheesecake'].includes(p.category)
+        );
+      } else if (state.activeCategory === 'GROUP_PIROJNIYLAR') {
+        filtered = filtered.filter(p =>
+          ['Cupcake', 'Macaron', 'Eclair', 'Tiramisu', 'Brownie'].includes(p.category)
+        );
+      } else if (state.activeCategory !== 'all') {
+        filtered = filtered.filter(p => p.category === state.activeCategory);
+      }
+
+      // Special pill filter
+      if (state.specialFilter === 'bestseller') {
+        filtered = filtered.filter(p => p.bestseller);
+      } else if (state.specialFilter === 'new') {
+        filtered = filtered.filter(p => p.isNew);
+      }
+
+      // Search query
+      if (state.searchQuery.trim() !== '') {
+        const q = state.searchQuery.toLowerCase().trim();
+        filtered = filtered.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+        );
+      }
+
+      // Sorting
+      if (state.sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === 'bestseller') {
+        filtered.sort((a, b) => (b.bestseller === a.bestseller ? 0 : b.bestseller ? 1 : -1));
+      } else if (state.sortBy === 'new') {
+        filtered.sort((a, b) => (b.isNew === a.isNew ? 0 : b.isNew ? 1 : -1));
+      } else if (state.sortBy === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      // Update Labels
+      const titleMap = {
+        all: 'Barcha shirinliklar',
+        GROUP_TORTLAR: 'Barcha Tortlar va Cheesecake',
+        GROUP_PIROJNIYLAR: 'Pirojniylar (Cupcake, Macaron, Eclair, Tiramisu, Brownie)'
+      };
+      document.getElementById('activeCategoryTitle').textContent = titleMap[state.activeCategory] || state.activeCategory;
+      document.getElementById('productCountLabel').textContent = filtered.length;
+
+      const isFiltered = state.activeCategory !== 'all' || state.specialFilter !== 'all' || state.searchQuery !== '' || state.sortBy !== 'default';
+      document.getElementById('resetAllFiltersBtn').classList.toggle('hidden', !isFiltered);
+
+      const grid = document.getElementById('productsGrid');
+      const emptyState = document.getElementById('emptyProductsState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map(createProductCardHTML).join('');
+      }
+    }
+
+    function renderBestsellersSection() {
+      const top4 = PRODUCTS.filter(p => p.bestseller).slice(0, 4);
+      document.getElementById('bestsellersGrid').innerHTML = top4.map(createProductCardHTML).join('');
+    }
+
+    function selectCategory(cat) {
+      state.activeCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function quickFilterCategory(cat) {
+      state.activeCategory = cat;
+      state.specialFilter = 'all';
+      updateSpecialPillsUI();
+      renderCategoryTabs();
+      renderProducts();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function quickFilterGroup(group) {
+      if (group === 'all') state.activeCategory = 'all';
+      if (group === 'tortlar') state.activeCategory = 'GROUP_TORTLAR';
+      if (group === 'pirojniylar') state.activeCategory = 'GROUP_PIROJNIYLAR';
+      state.specialFilter = 'all';
+      updateSpecialPillsUI();
+      renderCategoryTabs();
+      renderProducts();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleSpecialFilter(type) {
+      state.specialFilter = type;
+      updateSpecialPillsUI();
+      renderProducts();
+    }
+
+    function updateSpecialPillsUI() {
+      ['all', 'bestseller', 'new'].forEach(key => {
+        const btn = document.getElementById(`pill-${key}`);
+        if (!btn) return;
+        if (state.specialFilter === key) {
+          btn.className = 'filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-choco-900 text-white transition';
+        } else {
+          btn.className = 'filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-choco-900 hover:bg-blush-100 transition';
+        }
+      });
+    }
+
+    function clearCatalogSearch() {
+      state.searchQuery = '';
+      document.getElementById('catalogSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      state.activeCategory = 'all';
+      state.specialFilter = 'all';
+      state.searchQuery = '';
+      state.sortBy = 'default';
+      document.getElementById('catalogSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('sortSelect').value = 'default';
+      updateSpecialPillsUI();
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function resetFiltersAndScroll(targetId) {
+      if (targetId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================================
+    // 8. WISHLIST (SEVIMLILAR) SYSTEM
+    // =========================================================================
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (idx === -1) {
+        state.wishlist.push(productId);
+        showToast(`"${product.name}" sevimlilarga qo‘shildi`);
+      } else {
+        state.wishlist.splice(idx, 1);
+        showToast(`"${product.name}" sevimlilardan olib tashlandi`);
+      }
+      saveWishlist();
+      renderProducts();
+      renderBestsellersSection();
+    }
+
+    function updateWishlistUI() {
+      document.getElementById('wishlistBadge').textContent = state.wishlist.length;
+      const container = document.getElementById('wishlistItemsContainer');
+
+      if (state.wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <div class="text-5xl mb-3">💝</div>
+            <h4 class="font-serif text-xl font-bold text-choco-900">Sevimlilar ro‘yxati bo‘sh</h4>
+            <p class="text-xs text-choco-700 mt-1">Yoqtirgan shirinliklaringizdagi yurakcha belgisini bosing.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(id => {
+        const p = PRODUCTS.find(item => item.id === id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-choco-900/10">
+            <img src="${p.image}" alt="${p.name}" onerror="handleImgError(this, '${p.name.replace(/'/g, '')}')" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h5 class="font-serif font-bold text-sm text-choco-900 truncate">${p.name}</h5>
+              <p class="text-xs text-gold-600 font-bold mt-0.5">${formatPrice(p.price)}</p>
+              <div class="mt-2 flex items-center gap-2">
+                <button onclick="addToCart(${p.id})" class="px-3 py-1 rounded-lg bg-choco-900 text-white text-[11px] font-semibold hover:bg-gold-600 transition">Savatga</button>
+                <button onclick="toggleWishlist(${p.id})" class="text-[11px] text-red-600 hover:underline">O‘chirish</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openWishlistDrawer() {
+      document.getElementById('wishlistDrawer').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 9. SHOPPING CART SYSTEM (LOCALSTORAGE PERSISTED)
+    // =========================================================================
+    function addToCart(productId, qty = 1) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ id: productId, qty });
+      }
+      saveCart();
+      showToast(`"${product.name}" savatga qo‘shildi!`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      saveCart();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(item => item.id !== productId);
+      saveCart();
+      showToast("Mahsulot savatdan o‘chirildi");
+    }
+
+    function calculateCartTotals() {
+      let totalQty = 0;
+      let subtotal = 0;
+
+      state.cart.forEach(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        if (p) {
+          totalQty += item.qty;
+          subtotal += p.price * item.qty;
+        }
+      });
+
+      const deliveryFee = subtotal === 0 ? 0 : (subtotal >= 500000 ? 0 : 25000);
+      const grandTotal = subtotal + deliveryFee;
+      return { totalQty, subtotal, deliveryFee, grandTotal };
+    }
+
+    function updateCartUI() {
+      const { totalQty, subtotal, deliveryFee, grandTotal } = calculateCartTotals();
+
+      document.getElementById('cartBadge').textContent = totalQty;
+      document.getElementById('cartDrawerCount').textContent = `${totalQty} ta`;
+
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-20 h-20 rounded-full bg-blush-100 text-4xl flex items-center justify-center mb-4">🛍️</div>
+            <h4 class="font-serif text-2xl font-bold text-choco-900">Savatingiz hozircha bo‘sh</h4>
+            <p class="text-xs text-choco-700 mt-2 max-w-xs leading-relaxed">
+              Katalogimizdagi 64 xil hashamatli shirinliklardan o‘zingizga yoqqanini tanlang!
+            </p>
+            <button onclick="closeCartDrawer(); document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" class="mt-6 px-6 py-3 rounded-xl bg-choco-900 text-white text-xs font-bold hover:bg-gold-600 transition">
+              Shirinliklarni tanlash
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = state.cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        if (!p) return '';
+        return `
+          <div class="flex gap-3.5 p-3.5 rounded-2xl bg-white border border-choco-900/10 shadow-sm">
+            <img src="${p.image}" alt="${p.name}" onerror="handleImgError(this, '${p.name.replace(/'/g, '')}')" class="w-20 h-20 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h5 class="font-serif font-bold text-sm text-choco-900 leading-snug line-clamp-2">${p.name}</h5>
+                <button onclick="removeFromCart(${p.id})" title="O‘chirish" class="text-choco-700/60 hover:text-red-600 text-xs p-1">✕</button>
+              </div>
+              <p class="text-xs text-gold-600 font-bold mt-1">${formatPrice(p.price)}</p>
+              
+              <div class="mt-2.5 flex items-center justify-between">
+                <div class="inline-flex items-center rounded-xl bg-cream-100 border border-choco-900/10">
+                  <button onclick="updateCartQty(${p.id}, -1)" class="w-7 h-7 flex items-center justify-center font-bold text-choco-900 hover:bg-blush-200 rounded-l-xl">−</button>
+                  <span class="px-3 text-xs font-bold text-choco-900">${item.qty}</span>
+                  <button onclick="updateCartQty(${p.id}, 1)" class="w-7 h-7 flex items-center justify-center font-bold text-choco-900 hover:bg-blush-200 rounded-r-xl">+</button>
+                </div>
+                <span class="text-xs font-bold text-choco-900">${formatPrice(p.price * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+      document.getElementById('cartDeliveryFee').textContent = deliveryFee === 0 ? 'BEPUL (0 so‘m)' : formatPrice(deliveryFee);
+      document.getElementById('cartTotal').textContent = formatPrice(grandTotal);
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 10. PRODUCT QUICK VIEW MODAL
+    // =========================================================================
+    function openProductModal(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+
+      const isFav = state.wishlist.includes(p.id);
+      document.getElementById('productModalBody').innerHTML = `
+        <div class="bg-cream-100 aspect-square md:aspect-auto">
+          <img src="${p.image}" alt="${p.name}" onerror="handleImgError(this, '${p.name.replace(/'/g, '')}')" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-blush-100 text-gold-600 text-[11px] font-bold uppercase tracking-wider">
+              ${p.category}
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-choco-900 mt-3">${p.name}</h3>
+            <div class="flex items-center gap-3 mt-2 text-xs text-choco-700">
+              <span class="font-bold text-choco-900"><span class="text-gold-500">★</span> ${p.rating.toFixed(1)} (120+ baho)</span>
+              <span>•</span>
+              <span>Og‘irligi: <strong>${p.weight}</strong></span>
+            </div>
+
+            <p class="font-serif text-2xl font-bold text-gold-600 mt-4">${formatPrice(p.price)}</p>
+
+            <p class="text-sm text-choco-800 mt-4 leading-relaxed">${p.desc}</p>
+
+            <div class="mt-5 p-3.5 rounded-2xl bg-cream-50 border border-choco-900/10 text-xs text-choco-700 space-y-1">
+              <p><strong>Tarkibi:</strong> 100% tabiiy Belgiya shokoladi, organik qaymoq, sariyog‘ (82.5%), sarxil mevalar.</p>
+              <p><strong>Saqlash muddati:</strong> +2°C...+6°C haroratda 72 soat.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-choco-900/10 flex items-center gap-3">
+            <button onclick="addToCart(${p.id}); closeProductModal()" class="flex-1 py-3.5 rounded-2xl bg-choco-900 hover:bg-gold-600 text-white font-bold text-sm transition shadow-md">
+              Savatga qo‘shish
+            </button>
+            <button onclick="toggleWishlist(${p.id}); openProductModal(${p.id})" class="p-3.5 rounded-2xl border border-choco-900/15 hover:bg-blush-100 transition">
+              <svg class="w-5 h-5 ${isFav ? 'text-red-500 fill-red-500' : 'text-choco-900'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 11. CHECKOUT MODAL & CASCADING UZBEKISTAN REGIONS / DISTRICTS
+    // =========================================================================
+    function initRegionDropdowns() {
+      const regionSelect = document.getElementById('orderRegion');
+      const districtSelect = document.getElementById('orderDistrict');
+
+      Object.keys(UZBEKISTAN_REGIONS).forEach(region => {
+        const opt = document.createElement('option');
+        opt.value = region;
+        opt.textContent = region;
+        regionSelect.appendChild(opt);
+      });
+
+      regionSelect.addEventListener('change', function () {
+        const selected = this.value;
+        districtSelect.innerHTML = '';
+
+        if (!selected || !UZBEKISTAN_REGIONS[selected]) {
+          districtSelect.disabled = true;
+          districtSelect.innerHTML = '<option value="">Avval viloyatni tanlang</option>';
+          return;
+        }
+
+        districtSelect.disabled = false;
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = '-- Tumanni tanlang --';
+        districtSelect.appendChild(placeholder);
+
+        UZBEKISTAN_REGIONS[selected].forEach(dist => {
+          const opt = document.createElement('option');
+          opt.value = dist;
+          opt.textContent = dist;
+          districtSelect.appendChild(opt);
+        });
+      });
+    }
+
+    function openCheckoutModal() {
+      if (state.cart.length === 0) {
+        showToast("Savat bo‘sh! Avval mahsulot tanlang.", "error");
+        return;
+      }
+
+      closeCartDrawer();
+
+      // Pre-fill user data if logged in
+      if (state.user) {
+        document.getElementById('orderFirstName').value = state.user.firstName || '';
+        document.getElementById('orderLastName').value = state.user.lastName || '';
+        document.getElementById('orderPhone').value = state.user.phone || '+998 ';
+      }
+
+      // Render Summary
+      const { totalQty, subtotal, deliveryFee, grandTotal } = calculateCartTotals();
+      const summaryContainer = document.getElementById('checkoutItemsSummary');
+
+      summaryContainer.innerHTML = state.cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center justify-between gap-2 text-xs pb-2 border-b border-choco-900/5">
+            <div class="min-w-0">
+              <p class="font-semibold text-choco-900 truncate">${p.name}</p>
+              <p class="text-choco-700">${item.qty} x ${formatPrice(p.price)}</p>
+            </div>
+            <span class="font-bold text-choco-900 shrink-0">${formatPrice(p.price * item.qty)}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('checkoutTotalQty').textContent = `${totalQty} ta`;
+      document.getElementById('checkoutSubtotal').textContent = formatPrice(subtotal);
+      document.getElementById('checkoutDelivery').textContent = deliveryFee === 0 ? 'BEPUL' : formatPrice(deliveryFee);
+      document.getElementById('checkoutGrandTotal').textContent = formatPrice(grandTotal);
+
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+
+      // Reset errors
+      ['errFirstName', 'errLastName', 'errPhone', 'errRegion', 'errDistrict', 'errAddress'].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = '';
+        el.classList.add('hidden');
+      });
+
+      const firstName = document.getElementById('orderFirstName').value.trim();
+      const lastName = document.getElementById('orderLastName').value.trim();
+      const phone = document.getElementById('orderPhone').value.trim();
+      const region = document.getElementById('orderRegion').value;
+      const district = document.getElementById('orderDistrict').value;
+      const address = document.getElementById('orderAddress').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+
+      let isValid = true;
+
+      if (firstName.length < 2) {
+        showFieldError('errFirstName', "Iltimos, ismingizni to‘liq kiriting.");
+        isValid = false;
+      }
+      if (lastName.length < 2) {
+        showFieldError('errLastName', "Iltimos, familiyangizni to‘liq kiriting.");
+        isValid = false;
+      }
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (!phone.startsWith('+998') || phoneDigits.length !== 12) {
+        showFieldError('errPhone', "Telefon raqamni +998 XX XXX XX XX formatida kiriting.");
+        isValid = false;
+      }
+      if (!region) {
+        showFieldError('errRegion', "Iltimos, viloyat yoki shaharni tanlang.");
+        isValid = false;
+      }
+      if (!district) {
+        showFieldError('errDistrict', "Iltimos, tumanni tanlang.");
+        isValid = false;
+      }
+      if (address.length < 5) {
+        showFieldError('errAddress', "To‘liq yetkazib berish manzilini kiriting.");
+        isValid = false;
+      }
+
+      if (!isValid) {
+        showToast("Iltimos, barcha majburiy maydonlarni to‘g‘ri to‘ldiring.", "error");
+        return;
+      }
+
+      const totals = calculateCartTotals();
+      const orderId = 'SL-' + Math.floor(100000 + Math.random() * 900000);
+
+      // Structured Order Payload (Ready for Backend REST API / Telegram Bot Webhook)
+      const orderRecord = {
+        orderId,
+        createdAt: new Date().toISOString(),
+        customer: { firstName, lastName, phone },
+        delivery: { region, district, address, notes },
+        items: state.cart.map(item => {
+          const p = PRODUCTS.find(prod => prod.id === item.id);
+          return { id: p.id, name: p.name, qty: item.qty, price: p.price };
+        }),
+        summary: totals
+      };
+
+      // Save to localStorage orders database
+      const existingOrders = JSON.parse(localStorage.getItem('sweetLuxeOrders') || '[]');
+      existingOrders.unshift(orderRecord);
+      localStorage.setItem('sweetLuxeOrders', JSON.stringify(existingOrders));
+
+      // Clear cart
+      state.cart = [];
+      saveCart();
+
+      closeCheckoutModal();
+      document.getElementById('checkoutForm').reset();
+      document.getElementById('orderPhone').value = '+998 ';
+      document.getElementById('orderDistrict').disabled = true;
+
+      // Show Celebration Modal
+      document.getElementById('orderSuccessDetails').innerHTML = `
+        Buyurtma raqami: <strong class="text-choco-900">#${orderId}</strong><br/>
+        Manzil: <strong>${region}, ${district}</strong><br/>
+        Umumiy summa: <strong class="text-gold-600">${formatPrice(totals.grandTotal)}</strong>
+      `;
+      document.getElementById('orderSuccessModal').classList.remove('hidden');
+    }
+
+    function showFieldError(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function closeOrderSuccessModal() {
+      document.getElementById('orderSuccessModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 12. AUTHENTICATION MODAL (REGISTER & LOGIN)
+    // =========================================================================
+    function openAuthModal(tab = 'register') {
+      switchAuthTab(tab);
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      const regForm = document.getElementById('registerForm');
+      const logForm = document.getElementById('loginForm');
+      const regTab = document.getElementById('tabRegisterBtn');
+      const logTab = document.getElementById('tabLoginBtn');
+      const title = document.getElementById('authModalTitle');
+
+      if (tab === 'register') {
+        regForm.classList.remove('hidden');
+        logForm.classList.add('hidden');
+        regTab.className = 'py-3.5 text-sm font-bold text-choco-900 border-b-2 border-gold-500 bg-white';
+        logTab.className = 'py-3.5 text-sm font-semibold text-choco-700 hover:text-choco-900';
+        title.textContent = "Ro‘yxatdan o‘tish";
+      } else {
+        logForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        logTab.className = 'py-3.5 text-sm font-bold text-choco-900 border-b-2 border-gold-500 bg-white';
+        regTab.className = 'py-3.5 text-sm font-semibold text-choco-700 hover:text-choco-900';
+        title.textContent = "Tizimga kirish";
+      }
+    }
+
+    function updateAuthNavbarUI() {
+      const label = document.getElementById('navUserLabel');
+      if (state.user && state.user.firstName) {
+        label.textContent = state.user.firstName;
+      } else {
+        label.textContent = "Kirish";
+      }
+    }
+
+    // =========================================================================
+    // 13. FAQ ACCORDION & MISC INTERACTIONS
+    // =========================================================================
+    function initFAQ() {
+      const list = document.getElementById('faqList');
+      list.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="bg-white rounded-2xl border border-choco-900/10 overflow-hidden">
+          <button type="button" onclick="toggleFAQ(${idx})" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-serif font-bold text-base text-choco-900 hover:bg-cream-50 transition">
+            <span>${item.q}</span>
+            <span id="faq-icon-${idx}" class="text-gold-600 text-xl font-sans transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-body-${idx}" class="hidden px-6 pb-4 text-sm text-choco-700 leading-relaxed border-t border-choco-900/5 pt-3">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFAQ(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    function executeNavSearch() {
+      const val = document.getElementById('navSearchInput').value;
+      state.searchQuery = val;
+      document.getElementById('catalogSearchInput').value = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', val.trim() === '');
+      renderProducts();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileDrawer').classList.add('hidden');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast("Obuna muvaffaqiyatli! Promokod: LUXE15");
+    }
+
+    // =========================================================================
+    // 14. INITIALIZATION ON DOM READY
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initCarousel();
+      renderCategoryTabs();
+      renderProducts();
+      renderBestsellersSection();
+      updateCartUI();
+      updateWishlistUI();
+      updateAuthNavbarUI();
+      initRegionDropdowns();
+      initFAQ();
+
+      // Carousel buttons
+      document.getElementById('prevSlideBtn').addEventListener('click', () => {
+        goToSlide(state.currentSlide - 1);
+        startCarouselAutoPlay();
+      });
+      document.getElementById('nextSlideBtn').addEventListener('click', () => {
+        goToSlide(state.currentSlide + 1);
+        startCarouselAutoPlay();
+      });
+
+      // Mobile drawer events
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileDrawer').classList.remove('hidden');
+      });
+      document.getElementById('closeMobileDrawer').addEventListener('click', closeMobileMenu);
+      document.getElementById('mobileDrawerBackdrop').addEventListener('click', closeMobileMenu);
+
+      // Navbar search toggle
+      document.getElementById('navSearchToggle').addEventListener('click', () => {
+        const bar = document.getElementById('navSearchBar');
+        bar.classList.toggle('hidden');
+        if (!bar.classList.contains('hidden')) {
+          document.getElementById('navSearchInput').focus();
+        }
+      });
+      document.getElementById('navSearchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') executeNavSearch();
+      });
+
+      // Catalog live search & sort
+      document.getElementById('catalogSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', state.searchQuery.trim() === '');
+        renderProducts();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+
+      // Cart & Wishlist Drawers
+      document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cartBackdrop').addEventListener('click', closeCartDrawer);
+
+      document.getElementById('openWishlistBtn').addEventListener('click', openWishlistDrawer);
+      document.getElementById('closeWishlistBtn').addEventListener('click', () => {
+        document.getElementById('wishlistDrawer').classList.add('hidden');
+      });
+      document.getElementById('wishlistBackdrop').addEventListener('click', () => {
+        document.getElementById('wishlistDrawer').classList.add('hidden');
+      });
+
+      // Product Modal Backdrop
+      document.getElementById('productModalBackdrop').addEventListener('click', closeProductModal);
+
+      // Checkout Form
+      document.getElementById('checkoutBackdrop').addEventListener('click', closeCheckoutModal);
+      document.getElementById('checkoutForm').addEventListener('submit', handleCheckoutSubmit);
+
+      // Auth Modal
+      document.getElementById('openAuthBtn').addEventListener('click', () => openAuthModal('register'));
+      document.getElementById('authBackdrop').addEventListener('click', closeAuthModal);
+
+      document.getElementById('registerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const firstName = document.getElementById('regFirstName').value.trim();
+        const lastName = document.getElementById('regLastName').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const errEl = document.getElementById('regError');
+
+        if (!firstName || !lastName || phone.replace(/\D/g, '').length < 12 || !email.includes('@') || password.length < 6) {
+          errEl.textContent = "Barcha maydonlarni to‘g‘ri to‘ldiring (parol kamida 6 ta belgi, telefon +998...).";
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        state.user = { firstName, lastName, phone, email };
+        localStorage.setItem('sweetLuxeUser', JSON.stringify(state.user));
+        updateAuthNavbarUI();
+        closeAuthModal();
+        showToast(`Xush kelibsiz, ${firstName}! Ro‘yxatdan o‘tish muvaffaqiyatli.`);
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idVal = document.getElementById('loginIdentifier').value.trim();
+        const passVal = document.getElementById('loginPassword').value;
+        const errEl = document.getElementById('loginError');
+
+        if (!idVal || passVal.length < 6) {
+          errEl.textContent = "Login va parolni (kamida 6 ta belgi) kiriting.";
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        const displayName = idVal.includes('@') ? idVal.split('@')[0] : 'Mijoz';
+        state.user = { firstName: displayName, email: idVal };
+        localStorage.setItem('sweetLuxeUser', JSON.stringify(state.user));
+        updateAuthNavbarUI();
+        closeAuthModal();
+        showToast(`Tizimga muvaffaqiyatli kirdingiz, ${displayName}!`);
+      });
+
+      // Contact Form
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast("Xabaringiz qabul qilindi! Tez orada bog‘lanamiz.");
+      });
+    });
+  </script>
+</body>
+</html>
